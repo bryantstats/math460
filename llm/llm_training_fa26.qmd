@@ -108,6 +108,37 @@ format:
           .reveal .tag { display: block; font-size: 13px; font-weight: bold; color: #B8621B; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
           .reveal .ok { color: #1a7f37; }
           .reveal .nope { color: #b5302a; }
+          /* ---- LLM vs CNN slide ---- */
+          .reveal .nn { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px 18px; font-size: 17px; line-height: 1.25; margin-top: 4px; }
+          .reveal .nn .colh { font-size: 23px; font-weight: bold; text-align: center; padding: 6px; border-radius: 10px 10px 0 0; color: #fff; }
+          .reveal .nn .colh.cnn { background: #1f4fd8; }
+          .reveal .nn .colh.llm { background: #E8833A; }
+          .reveal .nn .rowl { font-weight: bold; color: #555; text-align: right; align-self: center; font-size: 18px; }
+          .reveal .nn .cell { border-radius: 10px; padding: 8px 12px; display: flex; align-items: center; gap: 14px; }
+          .reveal .nn .cell.cnn { background: #eef3ff; }
+          .reveal .nn .cell.llm { background: #fdf1e7; }
+          .reveal .nn .note { color: #444; font-size: 16px; }
+          .reveal .nn .big { font-size: 16px; }
+          .reveal .pix { display: grid; grid-template-columns: repeat(4, 30px); gap: 2px; font-size: 11px; font-family: monospace; }
+          .reveal .pix span { height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 2px; }
+          .reveal .photo { font-size: 58px; line-height: 1; background: #fff; border: 2px solid #c9d6ff; border-radius: 8px; padding: 4px 8px; }
+          .reveal .vecs { display: flex; gap: 8px; }
+          .reveal .vec { display: flex; flex-direction: column; gap: 2px; align-items: center; font-size: 13px; }
+          .reveal .vec span.c { width: 26px; height: 15px; border-radius: 2px; background: #E8833A; }
+          .reveal .nn .bars { grid-template-columns: 52px 150px 40px; font-size: 16px; gap: 3px 8px; }
+          .reveal .nn .track { height: 16px; }
+          .reveal .bar.cnn { background: #1f4fd8; }
+          .reveal .bar.cnnl { background: #9db3f2; }
+          .reveal .nn.cmp { grid-template-columns: 150px 1fr 1fr 110px; gap: 7px 14px; }
+          .reveal .nn.cmp .cell { flex-direction: column; align-items: stretch; gap: 4px; padding: 7px 12px; }
+          .reveal .nn.cmp .num { font-size: 22px; font-weight: bold; }
+          .reveal .nn.cmp .cnn .num { color: #1f4fd8; }
+          .reveal .nn.cmp .llm .num { color: #B8621B; }
+          .reveal .nn.cmp .track { height: 14px; background: rgba(0,0,0,0.06); }
+          .reveal .nn.cmp .bar { min-width: 3px; }
+          .reveal .ratio { align-self: center; text-align: center; font-size: 24px; font-weight: bold; color: #fff; background: #555; border-radius: 10px; padding: 6px 4px; line-height: 1.1; }
+          .reveal .ratio small { display: block; font-size: 13px; font-weight: normal; }
+          .reveal .nn.cmp .colh.ratioh { background: #555; font-size: 17px; }
         </style>
 ---
 
@@ -139,6 +170,152 @@ format:
 
 ::: {.key .fragment}
 **Every stage of training uses this same task.** From stage to stage, only the *training text* changes.
+:::
+
+## An LLM Is a Neural Network
+
+```{=html}
+<div class="nn">
+  <div></div>
+  <div class="colh cnn">Photo classifier (CNN)</div>
+  <div class="colh llm">Large language model (LLM)</div>
+
+  <!-- INPUT -->
+  <div class="rowl">Input:<br>numbers</div>
+  <div class="cell cnn">
+    <div class="photo">🐈</div>
+    <div class="arr" style="color:#1f4fd8;font-size:28px;">→</div>
+    <div class="pix">
+      <span style="background:rgb(34,34,34);color:#fff">34</span><span style="background:rgb(52,52,52);color:#fff">52</span><span style="background:rgb(180,180,180)">180</span><span style="background:rgb(201,201,201)">201</span>
+      <span style="background:rgb(41,41,41);color:#fff">41</span><span style="background:rgb(160,160,160)">160</span><span style="background:rgb(222,222,222)">222</span><span style="background:rgb(190,190,190)">190</span>
+      <span style="background:rgb(120,120,120);color:#fff">120</span><span style="background:rgb(230,230,230)">230</span><span style="background:rgb(210,210,210)">210</span><span style="background:rgb(95,95,95);color:#fff">95</span>
+      <span style="background:rgb(200,200,200)">200</span><span style="background:rgb(215,215,215)">215</span><span style="background:rgb(88,88,88);color:#fff">88</span><span style="background:rgb(40,40,40);color:#fff">40</span>
+    </div>
+    <div class="note">Every <b>pixel</b> is a number.<br>224 × 224 pixels × 3 colors<br>= 150,528 numbers</div>
+  </div>
+  <div class="cell llm">
+    <div class="toks" style="flex-direction:column;gap:3px;">
+      <span class="tok sm">The</span><span class="tok sm">cat</span><span class="tok sm">sat</span>
+    </div>
+    <div class="arr" style="font-size:28px;">→</div>
+    <div class="vecs">
+      <div class="vec"><span class="c" style="opacity:.9"></span><span class="c" style="opacity:.25"></span><span class="c" style="opacity:.6"></span><span class="c" style="opacity:.15"></span>The</div>
+      <div class="vec"><span class="c" style="opacity:.3"></span><span class="c" style="opacity:.85"></span><span class="c" style="opacity:.2"></span><span class="c" style="opacity:.7"></span>cat</div>
+      <div class="vec"><span class="c" style="opacity:.55"></span><span class="c" style="opacity:.1"></span><span class="c" style="opacity:.95"></span><span class="c" style="opacity:.4"></span>sat</div>
+    </div>
+    <div class="note">Every <b>token</b> becomes a list of numbers (an <i>embedding</i>).<br>Llama 3.1 405B: 16,384 numbers per token</div>
+  </div>
+
+  <!-- NETWORK -->
+  <div class="rowl">Layers</div>
+  <div class="cell cnn" style="flex-direction:column;gap:2px;">
+    <svg viewBox="0 0 400 112" width="100%" height="165" font-family="sans-serif" font-size="13">
+      <g fill="#1f4fd8" stroke="#fff" stroke-width="1.5">
+        <rect x="10" y="22" width="66" height="66" opacity=".55"/><rect x="17" y="15" width="66" height="66" opacity=".7"/><rect x="24" y="8" width="66" height="66" opacity=".85"/>
+        <rect x="120" y="36" width="46" height="46" opacity=".55"/><rect x="126" y="30" width="46" height="46" opacity=".65"/><rect x="132" y="24" width="46" height="46" opacity=".75"/><rect x="138" y="18" width="46" height="46" opacity=".9"/>
+        <rect x="222" y="48" width="28" height="28" opacity=".5"/><rect x="227" y="43" width="28" height="28" opacity=".6"/><rect x="232" y="38" width="28" height="28" opacity=".7"/><rect x="237" y="33" width="28" height="28" opacity=".8"/><rect x="242" y="28" width="28" height="28" opacity=".9"/><rect x="247" y="23" width="28" height="28" opacity="1"/>
+        <rect x="320" y="12" width="16" height="76" rx="3"/>
+      </g>
+      <g fill="#1f4fd8" font-size="20" font-weight="bold"><text x="96" y="58">→</text><text x="196" y="58">→</text><text x="290" y="58">→</text></g>
+      <g fill="#333" text-anchor="middle"><text x="57" y="106">edges</text><text x="161" y="106">textures</text><text x="258" y="106">parts</text><text x="328" y="106">classes</text></g>
+    </svg>
+    <div class="note">Convolution layers scan the image in small patches.</div>
+  </div>
+  <div class="cell llm" style="flex-direction:column;gap:2px;">
+    <svg viewBox="0 0 400 112" width="100%" height="165" font-family="sans-serif" font-size="12">
+      <g font-weight="bold" text-anchor="middle">
+        <rect x="8" y="8" width="54" height="42" rx="5" fill="#FAC18A"/><rect x="8" y="50" width="54" height="42" rx="5" fill="#E8833A"/><text x="35" y="34" fill="#7a3d0c">Attn</text><text x="35" y="76" fill="#fff">MLP</text>
+        <rect x="76" y="8" width="54" height="42" rx="5" fill="#FAC18A"/><rect x="76" y="50" width="54" height="42" rx="5" fill="#E8833A"/><text x="103" y="34" fill="#7a3d0c">Attn</text><text x="103" y="76" fill="#fff">MLP</text>
+        <rect x="144" y="8" width="54" height="42" rx="5" fill="#FAC18A"/><rect x="144" y="50" width="54" height="42" rx="5" fill="#E8833A"/><text x="171" y="34" fill="#7a3d0c">Attn</text><text x="171" y="76" fill="#fff">MLP</text>
+        <rect x="212" y="8" width="54" height="42" rx="5" fill="#FAC18A"/><rect x="212" y="50" width="54" height="42" rx="5" fill="#E8833A"/><text x="239" y="34" fill="#7a3d0c">Attn</text><text x="239" y="76" fill="#fff">MLP</text>
+        <text x="290" y="56" fill="#E8833A" font-size="22">…</text>
+        <rect x="314" y="8" width="54" height="42" rx="5" fill="#FAC18A"/><rect x="314" y="50" width="54" height="42" rx="5" fill="#E8833A"/><text x="341" y="34" fill="#7a3d0c">Attn</text><text x="341" y="76" fill="#fff">MLP</text>
+      </g>
+      <g fill="#333" text-anchor="middle"><text x="35" y="106">layer 1</text><text x="103" y="106">layer 2</text><text x="171" y="106">layer 3</text><text x="239" y="106">layer 4</text><text x="341" y="106">layer 126</text></g>
+    </svg>
+    <div class="note"><b>Attention</b>: each token looks at the tokens before it. <b>MLP</b>: processes each token.</div>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="rowl">Output:<br>probabilities</div>
+  <div class="cell cnn">
+    <div class="bars">
+      <div><b>cat</b></div><div class="track"><div class="bar cnn" style="width:92%"></div></div><div><b>92%</b></div>
+      <div>dog</div><div class="track"><div class="bar cnnl" style="width:6%"></div></div><div>6%</div>
+      <div>fox</div><div class="track"><div class="bar cnnl" style="width:2%"></div></div><div>2%</div>
+    </div>
+    <div class="note">One probability for each <b>class</b><br>(e.g. 1,000 kinds of objects)</div>
+  </div>
+  <div class="cell llm">
+    <div class="bars">
+      <div><b>on</b></div><div class="track"><div class="bar hi" style="width:62%"></div></div><div><b>62%</b></div>
+      <div>down</div><div class="track"><div class="bar" style="width:21%"></div></div><div>21%</div>
+      <div>by</div><div class="track"><div class="bar" style="width:5%"></div></div><div>5%</div>
+    </div>
+    <div class="note">One probability for each <b>possible next token</b><br>(128,256 in Llama 3's vocabulary)</div>
+  </div>
+
+  <!-- TRAINING DATA -->
+  <div class="rowl">Learns from</div>
+  <div class="cell cnn"><div class="note">Millions of photos <b>labeled by people</b>: (🐈, "cat"), (🐕, "dog"), …</div></div>
+  <div class="cell llm"><div class="note">Trillions of tokens of text. <b>The next token is the label</b>, so no one has to label anything.</div></div>
+
+  <!-- SIZE -->
+  <div class="rowl">Size</div>
+  <div class="cell cnn"><div class="note">ResNet-50: <b>25.6 million</b> weights</div></div>
+  <div class="cell llm"><div class="note">Llama 3.1 405B: <b>405 billion</b> weights (about 16,000× more)</div></div>
+</div>
+```
+
+::: {.key .fragment}
+**Same recipe:** numbers in → layers of weighted sums → probabilities out. Training adjusts the weights to make the right answer more likely. Only the input (pixels vs. tokens) and the layers inside are different.
+:::
+
+## Same Recipe, Very Different Scale
+
+```{=html}
+<div class="nn cmp">
+  <div></div>
+  <div class="colh cnn">ResNet-50 (photos, 2015)</div>
+  <div class="colh llm">Llama 3.1 405B (Meta, 2024)</div>
+  <div class="colh ratioh">LLM is …</div>
+
+  <!-- ARCHITECTURE -->
+  <div class="rowl">Architecture</div>
+  <div class="cell cnn"><div class="note"><b>50 layers</b>: convolutions with skip connections<br>In: one 224 × 224 photo · Out: 1,000 classes</div></div>
+  <div class="cell llm"><div class="note"><b>126 transformer layers</b>: attention + MLP, 128 heads, 16,384 numbers per token<br>In: up to 128,000 tokens · Out: 128,256 possible tokens</div></div>
+  <div></div>
+
+  <!-- PARAMETERS -->
+  <div class="rowl">Parameters<br><span style="font-weight:normal;font-size:14px;">(weights)</span></div>
+  <div class="cell cnn"><div class="num">25.6 million</div><div class="track"><div class="bar cnn" style="width:0.006%"></div></div></div>
+  <div class="cell llm"><div class="num">405 billion</div><div class="track"><div class="bar hi" style="width:100%"></div></div></div>
+  <div class="ratio">≈ 16,000×<small>more weights</small></div>
+
+  <!-- DATA -->
+  <div class="rowl">Training data</div>
+  <div class="cell cnn"><div class="num">1.28 million photos</div><div class="note">ImageNet, each labeled by people</div></div>
+  <div class="cell llm"><div class="num">15.6 trillion tokens</div><div class="note">Text and code from public web sources, no labels: about 11 trillion words</div></div>
+  <div></div>
+
+  <!-- COMPUTE -->
+  <div class="rowl">Training compute<br><span style="font-weight:normal;font-size:14px;">(arithmetic steps)</span></div>
+  <div class="cell cnn"><div class="num">≈ 2.6 × 10<sup>18</sup></div><div class="note">Each photo seen 90 times</div><div class="track"><div class="bar cnn" style="width:0.00001%"></div></div></div>
+  <div class="cell llm"><div class="num">3.8 × 10<sup>25</sup></div><div class="note">Each token seen about once</div><div class="track"><div class="bar hi" style="width:100%"></div></div></div>
+  <div class="ratio">≈ 14 million×<small>more compute</small></div>
+
+  <!-- TIME AND COST -->
+  <div class="rowl">Training time<br>and cost</div>
+  <div class="cell cnn"><div class="num">≈ 256 GPU-hours</div><div class="note">Trained in 1 hour on 256 GPUs (2017, older NVIDIA P100 GPUs).</div></div>
+  <div class="cell llm"><div class="num">30.8 million GPU-hours</div><div class="note">On up to 16,000 H100 GPUs: about 3,500 years on one GPU. Roughly $60 million of cloud time; 8,930 tons of CO₂.</div></div>
+  <div></div>
+</div>
+<div class="viz"><div class="cap" style="font-size:14px;line-height:1.35;margin-top:8px;">Bars are drawn to scale; the blue bars are tiny because the gap is huge. Sources: He et al., <i>Deep Residual Learning</i> (2016); Goyal et al., <i>ImageNet in 1 Hour</i> (2017); Meta, <i>The Llama 3 Herd of Models</i> (2024) and Llama 3.1 model card (GPU-hours, CO₂).
+ResNet-50 compute estimated as 3 × 7.6 GFLOPs per photo × 1.28 M photos × 90 passes. Llama cost is a rough estimate at about $2 per GPU-hour; words ≈ ¾ of tokens.</div></div>
+```
+
+::: {.key .fragment}
+**Same recipe, enormous scale:** about 16,000× more weights and about 14 million× more arithmetic. Only a few companies can afford to train a model like this.
 :::
 
 ## Three Stages
@@ -599,27 +776,4 @@ Across all 14 prompts in the notebook: **stage 2 teaches the model to answer, st
 
 ::: {.check .fragment}
 All three stages use the same task: **predict the next token.**
-:::
-
-## Your Turn: One Dataset per Stage
-
-| Stage | Dataset | Hugging Face name | What you do |
-|---|---|---|---|
-| 1. Pre-training | **TinyStories**: short stories in simple English | `roneneldan/TinyStories` | Train your own tiny GPT from scratch |
-| 2. Instruction tuning | **Dolly-15k**: 15,000 questions and answers written by people | `databricks/databricks-dolly-15k` | Fine-tune a small pretrained model (Qwen2.5-0.5B) with LoRA |
-| 3. Preference tuning | **UltraFeedback**: prompts with a better and a worse answer | `HuggingFaceH4/ultrafeedback_binarized` | Run DPO on your stage 2 model, using about 2,000 pairs |
-
-::: {.warn .fragment}
-Stages 2 and 3 start from a **small pretrained model**, because a tiny GPT is too small to follow real instructions.
-:::
-
-## What Each Team Presents
-
-- **Stage 1:** 3 samples from your tiny GPT, and its size: vocabulary, layers, number of parameters.
-- **Stage 2:** 3 prompts, answered before and after fine-tuning.
-- **Stage 3:** 3 prompts, answered before and after DPO. Did the answers get better?
-- **One surprise:** something you did not expect about training an LLM.
-
-::: {.check}
-About 3 minutes per team.
 :::

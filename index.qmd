@@ -40,9 +40,9 @@ tbl-colwidths: false
 | 13 | 11/23 | **Exam 3** | | | | | Practice 1: [Problems (PDF)](exams/Exam3/Exam3_fall26_practice1.pdf), [Solution](exams/Exam3/Exam3_fall26_practice1_sol.html) <br> Practice 2: [Problems (PDF)](exams/Exam3/Exam3_fall26_practice2.pdf), [Solution](exams/Exam3/Exam3_fall26_practice2_sol.html) |
 | 13 | 11/26 | *No class: Thanksgiving* | | | | | |
 |  |  | **Part 4. Large Language Models** | | | | | |
-| 14 | 11/30 | Pre-training | [Slides: How to Train an LLM](llm/llm_training_fa26.html) <br> Notes | | [Notebook: OLMo's Three Stages (Colab)](https://colab.research.google.com/github/bryantstats/math460/blob/main/llm/olmo_three_stages.ipynb) <br> Small LLM | [LLM Assignment: The Three Stages](assignments/fa26_drafts/llm_three_stages/assignment_llm_three_stages.html) | |
-| 14 | 12/3 | Instruction Tuning | | | Large LLM | Assignment | |
-| 15 | 12/7 | Preference Tuning | | | | | |
+| 14 | 11/30 | Training an LLM | [Slides: How to Train an LLM](llm/llm_training_fa26.html) <br> Notes | | [Notebook: OLMo's Three Stages (Colab)](https://colab.research.google.com/github/bryantstats/math460/blob/main/llm/olmo_three_stages.ipynb) <br> Small LLM | [LLM Assignment: The Three Stages](assignments/fa26_drafts/llm_three_stages/assignment_llm_three_stages.html) | |
+| 14 | 12/3 | Training an LLM | | | Large LLM | Assignment | |
+| 15 | 12/7 | **Final Project** | | | | | |
 | 15 | 12/10 | **Final Project** | Project | [Video](https://bryant.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=009b2ef6-5a7e-41d0-892d-b0c901424257) | | | |
 | 15 | Sat 12/12 <br> 3:00pm | **Final Exam Presentation** | | | | | |
 
