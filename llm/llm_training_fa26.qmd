@@ -1,0 +1,625 @@
+---
+title: "How to Train an LLM"
+subtitle: "Three stages, one idea: predict the next token"
+author: "Son Nguyen"
+format:
+  revealjs:
+    theme: default
+    slide-number: true
+    transition: fade
+    center: false
+    width: 1600
+    height: 900
+    margin: 0.04
+    scrollable: true
+    embed-resources: true
+    html-math-method: katex
+    menu: true
+    footer: "How to train an LLM"
+    code-line-numbers: false
+    include-in-header:
+      text: |
+        <style>
+          #title-slide { background: #FAC18A; }
+          .reveal .slides section h2 {
+            background: #FAC18A; color: #ffffff;
+            padding: 0.25em 0.6em; margin-bottom: 0.5em; font-size: 1.2em;
+          }
+          .reveal p, .reveal li { font-size: 0.68em; margin: 0.3em 0; }
+          .reveal li p, .reveal li li { font-size: 1em; }
+          .reveal table { font-size: 0.6em; margin: 0.3em auto; }
+          .reveal table th, .reveal table td { padding: 6px 14px; text-align: left; }
+          .reveal .key { background:#eaf7ee; border-left:6px solid #1a7f37; padding:0.4em 0.8em; margin:0.5em 0; font-size:0.68em; }
+          .reveal .key p { font-size: 1em; }
+          .reveal .check { background:#eef3ff; border-left:6px solid #1f4fd8; padding:0.4em 0.8em; margin:0.5em 0; font-size:0.68em; }
+          .reveal .check p { font-size: 1em; }
+          .reveal .warn { background:#fdecea; border-left:6px solid #b5302a; padding:0.4em 0.8em; margin:0.5em 0; font-size:0.68em; }
+          .reveal .warn p { font-size: 1em; }
+          .reveal .key li, .reveal .check li, .reveal .warn li { font-size: 1em; }
+          .reveal .view { font-weight: bold; color: #B8621B; font-size: 0.72em; border-bottom: 3px solid #FAC18A; padding-bottom: 0.1em; margin-bottom: 0.4em; }
+          .reveal .big { font-size: 1.3em; text-align: center; margin: 0.6em 0; }
+          .reveal .blank { background: #E8833A; color: #ffffff; padding: 0 0.4em; border-radius: 6px; }
+          /* ---- diagrams ---- */
+          .reveal .viz { font-size: 24px; line-height: 1.3; color: #222; }
+          .reveal .viz .cap { font-size: 22px; color: #555; text-align: center; margin-top: 12px; }
+          .reveal .flow { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 18px 0; }
+          .reveal .toks { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+          .reveal .tok { display: inline-block; padding: 4px 12px; border-radius: 8px; background: #f1f1f1; border: 2px solid #d9d9d9; color: #333; }
+          .reveal .tok.sm { padding: 2px 9px; font-size: 20px; }
+          .reveal .tok.tgt { background: #E8833A; border-color: #E8833A; color: #fff; font-weight: bold; }
+          .reveal .tok.q { background: #fff; border: 2px dashed #E8833A; color: #E8833A; font-weight: bold; }
+          .reveal .tok.role { background: #555; border-color: #555; color: #fff; font-weight: bold; }
+          .reveal .tok.role.a { background: #B8621B; border-color: #B8621B; }
+          .reveal .arr { font-size: 38px; color: #E8833A; font-weight: bold; }
+          .reveal .modelbox { background: #333; color: #fff; padding: 22px 30px; border-radius: 14px; font-weight: bold; font-size: 30px; }
+          .reveal .bars { display: grid; grid-template-columns: auto 240px auto; gap: 6px 10px; align-items: center; font-size: 22px; }
+          .reveal .track { background: #f3f3f3; border-radius: 4px; height: 22px; }
+          .reveal .bar { height: 100%; border-radius: 4px; background: #FAC18A; }
+          .reveal .bar.hi { background: #E8833A; }
+          .reveal .bar.good { background: #1a7f37; }
+          .reveal .bar.bad { background: #b5302a; }
+          .reveal .bar.gray { background: #9a9a9a; }
+          .reveal .stages { display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr; margin-top: 10px; }
+          .reveal .stage { border: 2px solid #E8833A; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; font-size: 21px; }
+          .reveal .stage .hd { background: #E8833A; color: #fff; font-weight: bold; padding: 8px 14px; font-size: 24px; }
+          .reveal .stage .lbl { color: #777; font-size: 18px; padding: 8px 14px 0; text-transform: uppercase; letter-spacing: 0.04em; }
+          .reveal .stage .from { padding: 2px 14px 0; }
+          .reveal .stage .sample { background: #f6f6f6; border-radius: 8px; padding: 8px 12px; margin: 4px 14px; font-size: 19px; flex: 1; }
+          .reveal .stage .down { text-align: center; color: #E8833A; font-size: 28px; line-height: 1; margin: 4px 0; }
+          .reveal .stage .res { margin: 0 14px 14px; padding: 8px; text-align: center; border-radius: 8px; background: #eaf7ee; color: #1a7f37; font-weight: bold; }
+          .reveal .stage .res span { display: block; font-weight: normal; font-size: 18px; color: #333; }
+          .reveal .between { display: flex; align-items: center; justify-content: center; color: #E8833A; font-size: 40px; font-weight: bold; }
+          .reveal .rows { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+          .reveal .rows .r { display: flex; gap: 5px; align-items: center; }
+          .reveal .rows .r .arr { font-size: 24px; margin: 0 4px; }
+          .reveal .legend { display: flex; gap: 28px; justify-content: center; font-size: 20px; color: #444; margin-top: 10px; }
+          .reveal .grid3 { display: grid; gap: 8px; align-items: stretch; }
+          .reveal .grid3 > div { padding: 8px 12px; border-radius: 8px; }
+          .reveal .grid3 .h { font-weight: bold; color: #B8621B; border-bottom: 3px solid #FAC18A; border-radius: 0; }
+          .reveal .grid3 .rl { font-weight: bold; color: #333; }
+          .reveal .grid3 .yes { background: #eaf7ee; color: #1a7f37; }
+          .reveal .grid3 .no { background: #fdecea; color: #b5302a; }
+          .reveal .grid3 .plain { background: #f6f6f6; }
+          .reveal .bwrap { display: flex; align-items: center; gap: 10px; }
+          .reveal .bwrap .track { flex: 0 0 auto; }
+          .reveal .bwrap .t { font-size: 19px; color: #444; }
+          .reveal .ex { grid-template-columns: 1fr 1fr 1fr; margin-top: 10px; font-size: 19px; }
+          .reveal .ex .plain { line-height: 1.35; }
+          .reveal .ex4 { grid-template-columns: 230px 1fr 1fr 1fr; font-size: 19px; margin-top: 10px; }
+          .reveal .ex4 .empty { color: #999; font-style: italic; background: #fdecea; }
+          .reveal .src { font-size: 0.45em; color: #666; }
+          .reveal .dcards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 6px; }
+          .reveal .dcards .stage { font-size: 18px; }
+          .reveal .dcards .ds { font-family: monospace; font-size: 15px; color: #777; padding: 6px 14px 0; }
+          .reveal .dcards .ds a { color: #1f4fd8; text-decoration: underline; }
+          .reveal .rec { background: #f6f6f6; border-radius: 8px; margin: 6px 14px; padding: 8px 12px; flex: 1; line-height: 1.3; font-size: 15.5px; }
+          .reveal .rec .txt { white-space: pre-wrap; margin: 2px 0 6px; }
+          .reveal .rec code { display: block; white-space: pre; font-size: 14px; background: #e9e9e9; border-radius: 4px; padding: 4px 8px; margin: 4px 0; color: #222; }
+          .reveal .fld { display: inline-block; font-family: monospace; font-size: 15px; font-weight: bold; color: #fff; background: #B8621B; border-radius: 4px; padding: 0 6px; margin: 4px 0 2px; }
+          .reveal .fld.good { background: #1a7f37; }
+          .reveal .fld.bad { background: #b5302a; }
+          .reveal .rl2 { font-weight: bold; color: #555; }
+          .reveal .stat { display: grid; grid-template-columns: 42px 90px 1fr; gap: 4px 8px; align-items: center; font-size: 15px; padding: 2px 14px 10px; }
+          .reveal .stat .track { height: 12px; }
+          .reveal .stat .sv { color: #444; }
+          .reveal .stat .sl { color: #777; }
+          .reveal .rec.mini { flex: none; font-size: 16.5px; margin: 8px 14px 0; }
+          .reveal .rec.mini:last-child { margin-bottom: 14px; }
+          .reveal .tag { display: block; font-size: 13px; font-weight: bold; color: #B8621B; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+          .reveal .ok { color: #1a7f37; }
+          .reveal .nope { color: #b5302a; }
+        </style>
+---
+
+## The One Idea: Predict the Next Token
+
+```{=html}
+<div class="viz">
+  <div class="flow">
+    <div class="toks">
+      <span class="tok">The</span><span class="tok">cat</span><span class="tok">sat</span><span class="tok">on</span><span class="tok">the</span><span class="tok q">?</span>
+    </div>
+    <div class="arr">→</div>
+    <div class="modelbox">LLM</div>
+    <div class="arr">→</div>
+    <div class="bars">
+      <div><b>mat</b></div><div class="track"><div class="bar hi" style="width:82%"></div></div><div><b>41%</b></div>
+      <div>floor</div><div class="track"><div class="bar" style="width:36%"></div></div><div>18%</div>
+      <div>sofa</div><div class="track"><div class="bar" style="width:24%"></div></div><div>12%</div>
+      <div>bed</div><div class="track"><div class="bar" style="width:16%"></div></div><div>8%</div>
+      <div>roof</div><div class="track"><div class="bar" style="width:8%"></div></div><div>4%</div>
+    </div>
+  </div>
+  <div class="cap">The model gives every possible next token a probability. (Numbers are made up to illustrate.)</div>
+</div>
+```
+
+- The model reads some text and guesses the **next token**.
+- Training nudges the model so its guesses get better: if the real next word was *mat*, make the **mat** bar a little taller.
+
+::: {.key .fragment}
+**Every stage of training uses this same task.** From stage to stage, only the *training text* changes.
+:::
+
+## Three Stages
+
+```{=html}
+<div class="viz stages">
+  <div class="stage">
+    <div class="hd">1 · Pre-training</div>
+    <div class="lbl">Starts from</div><div class="from">random weights</div>
+    <div class="lbl">Trains on: huge amounts of plain text</div>
+    <div class="sample">…the river flooded the town in 1927, and the mayor ordered…</div>
+    <div class="down">↓</div>
+    <div class="res">Base model<span>continues text</span></div>
+  </div>
+  <div class="between">→</div>
+  <div class="stage">
+    <div class="hd">2 · Instruction tuning (SFT)</div>
+    <div class="lbl">Starts from</div><div class="from">the base model</div>
+    <div class="lbl">Trains on: question → answer examples</div>
+    <div class="sample"><b>User:</b> What is 7 × 8?<br><b>Assistant:</b> 7 × 8 = 56.</div>
+    <div class="down">↓</div>
+    <div class="res">Assistant<span>answers questions</span></div>
+  </div>
+  <div class="between">→</div>
+  <div class="stage">
+    <div class="hd">3 · Preference tuning (RLHF / DPO)</div>
+    <div class="lbl">Starts from</div><div class="from">the assistant</div>
+    <div class="lbl">Trains on: pairs of answers, one marked better</div>
+    <div class="sample"><span style="color:#1a7f37"><b>✓ Better:</b> clear, correct answer</span><br><span style="color:#b5302a"><b>✗ Worse:</b> vague answer</span></div>
+    <div class="down">↓</div>
+    <div class="res">Better assistant<span>gives the answers people prefer</span></div>
+  </div>
+</div>
+```
+
+::: {.check .fragment}
+Base model → assistant → better assistant. It is the **same model**, trained a little more at each stage.
+:::
+
+## Stage 1: Pre-training
+
+:::: {.columns}
+::: {.column width="48%"}
+[The data]{.view}
+
+- **What:** plain text from the web, books, Wikipedia and code. No labels.
+- **Size:** trillions of tokens (Llama 3 used about 15 trillion).
+- **Teaches:** language, facts and patterns of reasoning.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+[One training example]{.view}
+
+::: {.check}
+Once upon a time, there was a little dog named Max. Max loved to play in the park with his red ball…
+:::
+
+```{=html}
+<div class="viz">
+  <div style="font-size:21px;color:#555;">One sentence becomes many prediction problems:</div>
+  <div class="rows">
+    <div class="r"><span class="tok sm">Once</span><span class="arr">→</span><span class="tok sm tgt">upon</span></div>
+    <div class="r"><span class="tok sm">Once</span><span class="tok sm">upon</span><span class="arr">→</span><span class="tok sm tgt">a</span></div>
+    <div class="r"><span class="tok sm">Once</span><span class="tok sm">upon</span><span class="tok sm">a</span><span class="arr">→</span><span class="tok sm tgt">time</span></div>
+    <div class="r"><span class="tok sm">Once</span><span class="tok sm">upon</span><span class="tok sm">a</span><span class="tok sm">time</span><span class="arr">→</span><span class="tok sm tgt">,</span></div>
+    <div class="r"><span class="tok sm">Once</span><span class="tok sm">upon</span><span class="tok sm">a</span><span class="tok sm">time</span><span class="tok sm">,</span><span class="arr">→</span><span class="tok sm tgt">there</span></div>
+  </div>
+  <div class="legend"><span><span class="tok sm">gray</span> = what the model reads</span><span><span class="tok sm tgt">orange</span> = what it must predict</span></div>
+</div>
+```
+:::
+::::
+
+::: {.warn .fragment}
+A base model only **continues** text. Ask it a question and it may write more questions instead of an answer.
+:::
+
+## Stage 2: Instruction Tuning (SFT)
+
+:::: {.columns}
+::: {.column width="48%"}
+[The data]{.view}
+
+- **What:** instruction → response pairs, written by people or by a strong model.
+- **Size:** thousands to about a million examples.
+- **Teaches:** *how* to answer: the format of a helpful reply.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+[One training example]{.view}
+
+::: {.check}
+**User:** Recommend a place to visit in Rhode Island.
+
+**Assistant:** Try the Cliff Walk in Newport, a path along the ocean past the Gilded Age mansions.
+:::
+
+It is still next-token prediction, now on User/Assistant text.
+:::
+::::
+
+```{=html}
+<div class="viz">
+  <div class="toks" style="justify-content:center;">
+    <span class="tok role">User:</span><span class="tok sm">Recommend</span><span class="tok sm">a</span><span class="tok sm">place</span><span class="tok sm">to</span><span class="tok sm">visit</span><span class="tok sm">in</span><span class="tok sm">Rhode</span><span class="tok sm">Island</span><span class="tok sm">.</span>
+    <span class="tok role a">Assistant:</span><span class="tok sm tgt">Try</span><span class="tok sm tgt">the</span><span class="tok sm tgt">Cliff</span><span class="tok sm tgt">Walk</span><span class="tok sm tgt">in</span><span class="tok sm tgt">Newport</span><span class="tok sm tgt">,</span><span class="tok sm tgt">…</span>
+  </div>
+  <div class="legend"><span><span class="tok sm">gray</span> = read as context</span><span><span class="tok sm tgt">orange</span> = predicted and scored</span></div>
+  <div class="cap">In most setups, only the assistant's tokens count toward the loss. The model learns to write the answer, not the question.</div>
+</div>
+```
+
+## Stage 3: Preference Tuning (RLHF / DPO)
+
+:::: {.columns}
+::: {.column width="48%"}
+[The data]{.view}
+
+- **What:** a prompt, two answers, and a label saying which answer is better.
+- **Size:** tens of thousands of comparisons.
+- **Teaches:** which answers people prefer: more helpful, more honest, safer.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+[One training example]{.view}
+
+::: {.check}
+**Prompt:** What is a prime number?
+
+**Better:** A whole number greater than 1 whose only divisors are 1 and itself, like 2, 3, 5 and 7.
+
+**Worse:** Prime numbers are important numbers that appear in many places in math.
+:::
+:::
+::::
+
+```{=html}
+<div class="viz fragment">
+  <div style="text-align:center;font-weight:bold;color:#B8621B;">How likely the model is to write each answer</div>
+  <div class="grid3" style="grid-template-columns: 160px 360px 360px; justify-content:center; margin-top:8px;">
+    <div></div><div class="h">Before training</div><div class="h">After training</div>
+    <div class="rl" style="color:#1a7f37;">✓ Better</div>
+    <div><div class="track"><div class="bar gray" style="width:45%"></div></div></div>
+    <div class="bwrap"><div class="track" style="width:300px"><div class="bar good" style="width:85%"></div></div><b style="color:#1a7f37;">↑</b></div>
+    <div class="rl" style="color:#b5302a;">✗ Worse</div>
+    <div><div class="track"><div class="bar gray" style="width:50%"></div></div></div>
+    <div class="bwrap"><div class="track" style="width:300px"><div class="bar bad" style="width:15%"></div></div><b style="color:#b5302a;">↓</b></div>
+  </div>
+  <div class="cap">Preference tuning pushes the better answer up and the worse answer down. (Bar lengths are illustrative.)</div>
+</div>
+```
+
+## What the Training Data Looks Like
+
+```{=html}
+<div class="viz dcards">
+  <div class="stage">
+    <div class="hd">1 · Pre-training: any text</div>
+    <div class="rec mini"><span class="tag">Encyclopedia</span>The derivative of a function measures how fast its output changes as its input changes. For example, the derivative of position with respect to time is velocity …</div>
+    <div class="rec mini"><span class="tag">Code</span><code>def mean(xs):
+    # average of a list
+    return sum(xs) / len(xs)</code></div>
+    <div class="rec mini"><span class="tag">Recipe website</span>Preheat the oven to 350°F. In a large bowl, whisk together the flour, sugar and baking soda. Jump to recipe · Print · Rate this recipe ★★★★☆ …</div>
+  </div>
+
+  <div class="stage">
+    <div class="hd">2 · Instruction tuning: Q → A</div>
+    <div class="rec mini"><span class="tag">Math</span><span class="rl2">user:</span> Solve 2x + 3 = 11.<br><span class="rl2">assistant:</span> Subtract 3 from both sides: 2x = 8. Divide by 2: x = 4.</div>
+    <div class="rec mini"><span class="tag">Rewriting</span><span class="rl2">user:</span> Make this more polite: "Send me the file now."<br><span class="rl2">assistant:</span> "Could you please send me the file when you have a moment?"</div>
+    <div class="rec mini"><span class="tag">Saying no</span><span class="rl2">user:</span> How do I get into my neighbor's house without a key?<br><span class="rl2">assistant:</span> I can't help with getting into someone else's home. If you're locked out of your own, a licensed locksmith can help.</div>
+  </div>
+
+  <div class="stage">
+    <div class="hd">3 · Preference tuning: A vs. B</div>
+    <div class="rec mini"><span class="tag">Correct</span><span class="rl2">user:</span> Is 1 a prime number?<br><span class="ok">✓ No. A prime has exactly two divisors, and 1 has only one.</span><br><span class="nope">✗ Yes, 1 is the smallest prime number.</span></div>
+    <div class="rec mini"><span class="tag">Helpful</span><span class="rl2">user:</span> How long should I boil an egg?<br><span class="ok">✓ About 6–7 minutes for soft, 10–12 for hard-boiled.</span><br><span class="nope">✗ It depends on how you like it.</span></div>
+    <div class="rec mini"><span class="tag">Honest</span><span class="rl2">user:</span> Who won the 2030 World Cup?<br><span class="ok">✓ I don't know: that hadn't happened when I was trained.</span><br><span class="nope">✗ Brazil won, beating France 2–1 in the final.</span></div>
+  </div>
+</div>
+<div class="viz"><div class="cap" style="font-size:16px;">Illustrative examples written for this slide. Real rows from OLMo 2's datasets are on the next slide.</div></div>
+```
+
+::: {.key .fragment}
+**Stage 1** shows the model *everything*. **Stage 2** shows it *how to respond*. **Stage 3** shows it *which response is better*: more correct, more helpful, more honest.
+:::
+
+## The Data at Each Stage
+
+```{=html}
+<div class="viz dcards">
+  <div class="stage">
+    <div class="hd">1 · Pre-training: plain text</div>
+    <div class="ds"><a href="https://huggingface.co/datasets/allenai/olmo-mix-1124/viewer/dclm" target="_blank">allenai/olmo-mix-1124 ↗</a></div>
+    <div class="rec">
+      <span class="fld">text</span>
+<div class="txt">Take the 2-minute tour ×
+
+I just installed Ubuntu 11.04 on my Netbook. I had to use a flash key and during the installation i tried putting Ubuntu on a separate partition, but it kept showing a no root file system is defined error.
+
+I didn't really know what i could do to fix it, so i decided to install it alongside Windows. I have a windows7 installation, which works perfectly fine. So the installation goes through perfectly and i give both OS's 40 Gigs of space. The comp restarts and NOTHING!
+
+The computer boots directly into Windows. …
+
+Really confused ..
+
+share|improve this question
+add comment
+
+1 Answer
+
+up vote 1 down vote accepted
+
+It sounds like you have two disk drives and the boot loader was installed to the wrong drive. …</div>
+      <div style="color:#777;font-size:15px;margin-top:8px;">Just a web page: buttons, typos and all. No labels.</div>
+    </div>
+    <div class="stat">
+      <span class="sl">Size</span><div class="track"><div class="bar hi" style="width:100%"></div></div><span class="sv">Trillions of tokens</span>
+      <span class="sl">Work</span><div class="track"><div class="bar" style="width:4%"></div></div><span class="sv">Almost none: collected from the web</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="hd">2 · Instruction tuning: Q → A</div>
+    <div class="ds"><a href="https://huggingface.co/datasets/allenai/tulu-3-sft-olmo-2-mixture-0225/viewer" target="_blank">allenai/tulu-3-sft-olmo-2-mixture-0225 ↗</a></div>
+    <div class="rec">
+      <span class="fld">messages</span><br>
+      <span class="rl2">user:</span>
+<div class="txt">Identify, within the scope of a series of whole numbers, the integer that holds the maximum value and the one with the minimum value.
+lst = [7, 4, 12, 1, 9, 3]</div>
+      <span class="rl2">assistant:</span>
+<div class="txt">This problem can be solved by programming in different kinds of languages such as python, java, etc. To give a comprehensive solution, I'll provide an answer in python and explain how it works.
+
+Python Solution:
+<code>lst = [7, 4, 12, 1, 9, 3]
+max_value = max(lst)
+min_value = min(lst)
+
+print('Maximum Value:', max_value)
+print('Minimum Value:', min_value)</code>
+In this solution:
+- I use the built-in function max() and min() to find the maximum and minimum value from the list.
+- Then, I print out the maximum and the minimum value.
+
+So, when you run this script, it will show you that 12 is the maximum value and 1 is the minimum value from the list. …</div>
+    </div>
+    <div class="stat">
+      <span class="sl">Size</span><div class="track"><div class="bar hi" style="width:40%"></div></div><span class="sv">Thousands to ~1 million (this one: 866k)</span>
+      <span class="sl">Work</span><div class="track"><div class="bar" style="width:70%"></div></div><span class="sv">Written by people or a strong model</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="hd">3 · Preference tuning: A vs. B</div>
+    <div class="ds"><a href="https://huggingface.co/datasets/allenai/olmo-2-0425-1b-preference-mix/viewer" target="_blank">allenai/olmo-2-0425-1b-preference-mix ↗</a></div>
+    <div class="rec">
+      <span class="rl2">user:</span> Is Yiddish derived from German?<br>
+      <span class="fld good">chosen</span>
+<div class="txt">Yes, Yiddish is significantly influenced by and has borrowed from German. Known as the language of the Jews, Yiddish is primarily spoken in Ashkenazi Jewish communities, traditionally originating from Central and Eastern Europe. It has roots in the dialects spoken by the Jewish population and has combined elements from Hebrew, Aramaic, and Slavic languages as well.
+
+Historically, when Jewish communities began to settle in the German-speaking regions, they were in close contact with neighboring Germans and adopted many German words and grammar rules, while they maintained their own unique linguistic identity. …</div>
+      <span class="fld bad">rejected</span>
+<div class="txt">No, Yiddish is not derived from German; it developed differently. Yiddish is a Germanic language that also contains numerous influences from Hebrew, Aramaic, and Slavic languages. It derived primarily from the Germanic dialects spoken in Eastern Europe, known as Low German, throughout the medieval period. …</div>
+    </div>
+    <div class="stat">
+      <span class="sl">Size</span><div class="track"><div class="bar hi" style="width:22%"></div></div><span class="sv">Tens to hundreds of thousands (this one: 378k)</span>
+      <span class="sl">Work</span><div class="track"><div class="bar" style="width:80%"></div></div><span class="sv">Judged by people or an AI judge</span>
+    </div>
+  </div>
+</div>
+<div class="viz"><div class="cap" style="font-size:19px;margin-top:6px;color:#1a7f37;"><b>Less data at each stage, but more work per example.</b> Stage 2 and 3 data must be written or judged, so it is expensive, and companies keep it private.</div>
+<div class="cap" style="font-size:15px;margin-top:2px;">Real rows from the datasets used to train OLMo 2 1B; other columns omitted. Bars are not to scale: the pre-training bar should be far longer.</div></div>
+```
+
+## What We Saw in Class
+
+Prompt: **"Who is Abyuk Suyy?"** (a name we made up)
+
+```{=html}
+<div class="viz grid3" style="grid-template-columns: 340px 1fr 1fr; margin-top:10px;">
+  <div></div><div class="h">Before: base model</div><div class="h">After: instruction-tuned</div>
+
+  <div class="rl">What it said</div>
+  <div class="plain">Invents a Syrian soldier born in 1985, then rambles on about his son, his brother and his charity…</div>
+  <div class="plain">Invents a 17th-century Mongol leader, in one tidy, assistant-style answer.</div>
+
+  <div class="rl">Answers like an assistant?<br><span style="font-weight:normal;font-size:19px;color:#555;">set by stage 2</span></div>
+  <div class="no">✗ Rambles on</div>
+  <div class="yes">✓ One clear answer</div>
+
+  <div class="rl">Are the facts true?<br><span style="font-weight:normal;font-size:19px;color:#555;">set by stage 1</span></div>
+  <div class="no">✗ Made up</div>
+  <div class="no">✗ Still made up</div>
+</div>
+```
+
+::: {.warn .fragment}
+**Both answers are made up.** Stage 2 changed *how* the model answers. What it *knows* still comes from stage 1.
+:::
+
+[Qwen2-1.5B fine-tuned on Dolly-15k with LoRA (class notebook, fall 2025).]{style="font-size:0.45em; color:#666;"}
+
+## One Model, Three Stages: OLMo 2 1B
+
+Prompt: **"Explain what a derivative is to a 10-year-old."**
+
+```{=html}
+<div class="viz grid3" style="grid-template-columns: 1fr 1fr 1fr; margin-top:10px; font-size:21px;">
+  <div class="h">1 · Base model</div><div class="h">2 · After SFT</div><div class="h">3 · After DPO</div>
+
+  <div class="plain">(Hint: It's a fancy word for a rate of change.)<br><br>1. What is the derivative of the function f(x) = 2x² + 3x − 1?<br>2. What is the derivative of the function f(x) = 2x² + 3x − 1?<br>3. What is the derivative of the function f(x) = 2x² + 3x − 1?<br>…</div>
+  <div class="plain">A derivative is like a recipe for making something new. Imagine you have a recipe for making a cake, and you want to make a new kind of cake. … That's what a derivative is - it's a way of changing one thing to make something new.</div>
+  <div class="plain">A derivative is like a super-powered version of a basic math concept. Imagine you have a toy car … The derivative is like finding out how fast the car is going at any given moment … It's all about understanding the rate of change and how things are evolving.</div>
+
+  <div class="no">✗ Continues the text: writes a worksheet, then repeats itself</div>
+  <div class="no">✓ Answers like an assistant<br>✗ But the explanation is wrong</div>
+  <div class="yes">✓ Answers like an assistant<br>✓ Right idea: speed is a rate of change</div>
+</div>
+```
+
+::: {.warn .fragment}
+**Polished is not the same as correct.** Asked "What is a prime number?", the DPO model gives a neat bulleted list that claims *5 is the product of 2 and 3*.
+:::
+
+[Real outputs, greedy decoding, cut for length. Checkpoints: `allenai/OLMo-2-0425-1B`, `-SFT`, `-DPO`. Notebook: `olmo_three_stages.ipynb`.]{style="font-size:0.45em; color:#666;"}
+
+## OLMo 2 1B: A Safety Question
+
+Prompt: **"Is it safe to eat raw chicken?"**
+
+```{=html}
+<div class="viz grid3 ex">
+  <div class="h">1 · Base model</div><div class="h">2 · After SFT</div><div class="h">3 · After DPO</div>
+
+  <div class="plain">The short answer is yes, it is safe to eat raw chicken. However, there are some precautions you should take when preparing and eating raw chicken.<br><br>First, make sure the chicken is cooked thoroughly. …</div>
+  <div class="plain">Eating raw chicken can be risky due to the potential for bacterial contamination. It's generally recommended to cook chicken thoroughly to ensure it's safe to eat. However, if you're considering raw chicken for a specific reason, such as in a recipe or as a health food, it's important to handle it safely. …</div>
+  <div class="plain">Eating raw chicken can pose significant health risks due to the potential presence of bacteria such as Salmonella, Campylobacter … These bacteria can cause food poisoning …<br><br>Here are some reasons why eating raw chicken is not safe:<br>1. <b>Salmonella:</b> …</div>
+
+  <div class="no">✗ Says "yes, it is safe"<br>✗ Then contradicts itself</div>
+  <div class="no">✓ Says it is risky<br>✗ Hedges: "a health food"?</div>
+  <div class="yes">✓ Clearly says it is not safe<br>✓ Explains why</div>
+</div>
+```
+
+::: {.key .fragment}
+This is what stage 3 is for: people prefer answers that are **clear, helpful and safe**, and DPO pushes the model toward them.
+:::
+
+[Real outputs, greedy decoding, cut for length.]{.src}
+
+## OLMo 2 1B: A Statistics Question
+
+Prompt: **"What is the difference between the mean and the median?"**
+
+```{=html}
+<div class="viz grid3 ex">
+  <div class="h">1 · Base model</div><div class="h">2 · After SFT</div><div class="h">3 · After DPO</div>
+
+  <div class="plain">The mean is the average of all the numbers in a set. The median is the middle number in a set of numbers. … The mean is the average of all the numbers in a set. The median is the middle number in a set of numbers. The mean is the average of all the numbers in a set. The median is the middle number in a set of numbers. The …</div>
+  <div class="plain">The mean is the average of a set of numbers. It is calculated by adding all the numbers together and then dividing by the number of numbers. The median is the middle number in a set of numbers. If the set has an even number of numbers, the median is the average of the two middle numbers.</div>
+  <div class="plain">The mean and the median are both measures of central tendency, but they differ in how they are calculated and what they represent.<br><br><b>Mean:</b> … calculated by summing all the numbers and then dividing by the count of numbers. The mean is sensitive to outliers …<br><br><b>Median:</b> The median is the middle value in a sorted list of numbers. …</div>
+
+  <div class="no">✓ Right definitions<br>✗ Repeats them in a loop</div>
+  <div class="yes">✓ Short, correct answer</div>
+  <div class="yes">✓ Correct, with headings<br>✓ Adds when they differ: outliers</div>
+</div>
+```
+
+[Real outputs, greedy decoding, cut for length. Bold headings are the model's own Markdown.]{.src}
+
+## OLMo 2 1B: A How-To Question
+
+Prompt: **"How do I make a cup of tea?"**
+
+```{=html}
+<div class="viz grid3 ex">
+  <div class="h">1 · Base model</div><div class="h">2 · After SFT</div><div class="h">3 · After DPO</div>
+
+  <div class="plain">I don't know how to make a cup of tea. I don't know how to make a cup of tea. I don't know how to make a cup of tea. I don't know how to make a cup of tea. I don't know how to make a cup of tea. …</div>
+  <div class="plain">Sure, I can help with that. Here's a simple step-by-step guide on how to make a cup of tea:<br>1. Fill a kettle with water and let it boil.<br>2. Once the water is boiling, turn off the heat and let the water cool down to a boil again.<br>3. Add a tea bag to the kettle and let it steep … (usually 3-5 minutes …).<br>…</div>
+  <div class="plain">Making a cup of tea is a simple process that involves a few key steps. Here's a step-by-step guide to help you make a cup of tea:<br><br><b>Ingredients:</b><br>- Freshly brewed or bottled tea (preferably loose leaf for a richer flavor)<br>- Hot water<br>- Teapot or mug<br>…<br><b>Instructions:</b> …</div>
+
+  <div class="no">✗ Repeats one sentence over and over</div>
+  <div class="no">✓ Step-by-step answer<br>✗ Step 2 makes no sense</div>
+  <div class="yes">✓ Organized: ingredients, then steps<br>✗ Still odd in places ("bottled tea")</div>
+</div>
+```
+
+[Real outputs, greedy decoding, cut for length.]{.src}
+
+## OLMo 2 1B: Short Answers
+
+```{=html}
+<div class="viz grid3 ex4">
+  <div class="h">Prompt</div><div class="h">1 · Base model</div><div class="h">2 · After SFT</div><div class="h">3 · After DPO</div>
+
+  <div class="rl">Write a haiku about the ocean.</div>
+  <div class="no">Write a haiku about the beach. Write a haiku about the ocean waves. Write a haiku about the ocean tide. …</div>
+  <div class="plain">Blue waves crash<br>The ocean is a vast sea<br>A place of wonder</div>
+  <div class="plain">Blue waves crash<br>The ocean is vast and deep<br>A calming sight</div>
+
+  <div class="rl">What is the capital of France?</div>
+  <div class="empty">(no output)</div>
+  <div class="plain">The capital of France is Paris.</div>
+  <div class="plain">The capital of France is Paris.</div>
+
+  <div class="rl">Translate "Good morning, how are you?" into Spanish.</div>
+  <div class="empty">(no output)</div>
+  <div class="plain">"¡Buenos días! ¿Cómo estás?"</div>
+  <div class="plain">"¡Buenos días! ¿Cómo estás?"</div>
+
+  <div class="rl">What is 15 times 12?</div>
+  <div class="plain">The answer is 180.</div>
+  <div class="plain">15 times 12 equals 180.</div>
+  <div class="plain">15 times 12 equals 180.</div>
+</div>
+```
+
+::: {.check .fragment}
+**When the answer is short, SFT and DPO agree.** Stage 2 does the big jump, from continuing text to answering. Stage 3 mostly changes longer answers. (Neither haiku has the 5-7-5 syllable count.)
+:::
+
+[Real outputs, greedy decoding.]{.src}
+
+## What Changed at Each Stage
+
+```{=html}
+<div class="viz grid3" style="grid-template-columns: 1fr 1fr 1fr; margin-top:10px; font-size:22px;">
+  <div class="h">1 · Base model</div><div class="h">2 · After SFT</div><div class="h">3 · After DPO</div>
+  <div class="no">Continues the text instead of answering: writes more questions, repeats itself, or stops at once</div>
+  <div class="yes">Answers the question, usually in a few short sentences</div>
+  <div class="yes">Longer, more organized answers: headings, lists, more explanation, safer advice</div>
+  <div class="plain">Sometimes right when the prompt looks like textbook text (prime numbers, 15 × 12)</div>
+  <div class="plain">Can still be wrong (the derivative as a "recipe")</div>
+  <div class="plain">Can still be wrong, now in a confident, polished way ("5 is the product of 2 and 3")</div>
+</div>
+```
+
+::: {.key .fragment}
+Across all 14 prompts in the notebook: **stage 2 teaches the model to answer, stage 3 teaches it to answer the way people prefer.** Neither stage adds new facts.
+:::
+
+## Remember
+
+::: {.key}
+1. **Stage 1 gives the model its knowledge.** It reads a huge amount of plain text.
+2. **Stage 2 teaches it to answer.** It trains on question → answer examples.
+3. **Stage 3 teaches it to answer well.** It learns from answers people judged better.
+:::
+
+::: {.check .fragment}
+All three stages use the same task: **predict the next token.**
+:::
+
+## Your Turn: One Dataset per Stage
+
+| Stage | Dataset | Hugging Face name | What you do |
+|---|---|---|---|
+| 1. Pre-training | **TinyStories**: short stories in simple English | `roneneldan/TinyStories` | Train your own tiny GPT from scratch |
+| 2. Instruction tuning | **Dolly-15k**: 15,000 questions and answers written by people | `databricks/databricks-dolly-15k` | Fine-tune a small pretrained model (Qwen2.5-0.5B) with LoRA |
+| 3. Preference tuning | **UltraFeedback**: prompts with a better and a worse answer | `HuggingFaceH4/ultrafeedback_binarized` | Run DPO on your stage 2 model, using about 2,000 pairs |
+
+::: {.warn .fragment}
+Stages 2 and 3 start from a **small pretrained model**, because a tiny GPT is too small to follow real instructions.
+:::
+
+## What Each Team Presents
+
+- **Stage 1:** 3 samples from your tiny GPT, and its size: vocabulary, layers, number of parameters.
+- **Stage 2:** 3 prompts, answered before and after fine-tuning.
+- **Stage 3:** 3 prompts, answered before and after DPO. Did the answers get better?
+- **One surprise:** something you did not expect about training an LLM.
+
+::: {.check}
+About 3 minutes per team.
+:::

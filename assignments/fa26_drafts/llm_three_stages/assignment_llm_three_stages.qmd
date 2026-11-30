@@ -1,0 +1,64 @@
+---
+title: "LLM Assignment: The Three Stages of Training an LLM"
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+    format-links: false
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+## Overview
+
+Chatbots like ChatGPT, Gemini, Grok and Claude are trained in three stages:
+
+| Stage | What the model learns |
+|---|---|
+| 1. **Pre-training** | Predict the next token from a huge amount of text. The result is a **base model**. |
+| 2. **Instruction tuning (SFT)** | Answer a request instead of just continuing the text. |
+| 3. **Preference tuning (RLHF / DPO)** | Prefer better responses over worse ones. |
+
+Some open models publish a separate version (checkpoint) after each stage, together with the training data. Use AI to find such a model, and use it to show the three stages to the class.
+
+- **Team size:** up to 2 students
+- **Presentations:** Monday, November 30 and Thursday, December 3, 2026
+
+## Part 1: Concept Presentation
+
+Explain these two concepts to the class:
+
+1. **Tokens**: what a token is, with an example of a sentence split into tokens.
+2. **Context length**: what it is, and what happens when a conversation is longer than it.
+
+## Part 2: Colab Notebook
+
+Make a Google Colab notebook that demonstrates an example of training an LLM. The notebook must show:
+
+1. **The dataset for each stage**: a few examples from the pre-training, SFT and preference tuning data, and the **number of training tokens** of each stage (with a source).
+2. **The response of the model at each stage** to at least **5 prompts**. Show the responses side by side and explain how they change.
+3. **A comparison of your model with at least one well-known model** (ChatGPT, Gemini, Claude, Grok, ...). Show **bar charts** comparing the number of parameters, the number of training tokens, and the context length. Give a source for each number, or write "not disclosed".
+
+## What to Submit
+
+Submit on Canvas before your presentation:
+
+- the presentation slides (PDF), and
+- the Colab notebook (`.ipynb`), with all cells run.
+
+## AI Policy
+
+You are expected to use AI tools. On your last slide, list how you used AI and one thing it got wrong.
+
+## Grading
+
+| Part | Points |
+|---|---|
+| Part 1: Tokens and context length | 25 |
+| Part 2: The dataset for each stage | 20 |
+| Part 2: The responses at each stage | 25 |
+| Part 2: Comparison with a well-known model | 15 |
+| Presentation | 15 |
+| **Total** | **100** |
