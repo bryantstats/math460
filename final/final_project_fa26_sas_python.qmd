@@ -111,6 +111,8 @@ This video shows how to implement these variable selection techniques in SAS Ent
 
 Implement **all** the models in Section 1.2, **including Adaboost**, in Python (`scikit-learn`), using the same cleaned dataset as in SAS.
 
+**Sample code.** A sample Python implementation on the Titanic dataset: [Notebook (HTML)](final_project_sample_python_titanic.html) \| [Notebook (.ipynb)](final_project_sample_python_titanic.ipynb). Use it as a template; you cannot use the Titanic dataset for your project.
+
 -   **Data partition.** Split the data into training and validation sets with the **same Train/Validation ratio as in SAS** (Section 1.4), stratified on the target. Set a random seed (e.g., `random_state=1`) so that your results can be reproduced.
 
 
