@@ -14,6 +14,18 @@ This is a project on binary classification. You will build and tune models in **
 
 **Dataset**: Your dataset should have at least 7 variables, at least 500 rows and be different from any dataset that has been used in the class. The target variable should be binary and **balanced**: the smaller class should make up at least 30% of the rows. (With a very unbalanced target, a model that always predicts the larger class already has a high accuracy, which makes the models hard to compare.)
 
+::: callout-important
+## Use of AI
+
+You may use AI tools (e.g., ChatGPT, Claude, Copilot) to assist with the **writing** and the **Python coding** of this project.
+
+-   **Writing.** You are responsible for everything in your paper, and you must understand what you write. During the presentation, you may be asked questions to check your understanding of your writing.
+-   **Python coding.** You must know which part of the code to change to adjust a model, for example to change a hyperparameter or the train/validation split ratio. You must also understand the results of your models.
+-   **SAS.** The SAS Enterprise Miner implementation must be done **by you, without AI help**.
+
+Include an **AI-use statement** in the Appendix (see Section 1.6).
+:::
+
 ------------------------------------------------------------------------
 
 ## 1. Written Component (50%):
@@ -54,19 +66,27 @@ Explain and give formulas if possible of these metrics for classification model 
 -   Accuracy and Misclassification
 -   Sensitivity
 -   Specificity
--   F1-Score
 -   Explain ROC and ROC Index (AUC).
 -   Cumulative lift, cumulative % response
 
 ------------------------------------------------------------------------
 
-### 1.4. SAS Miner Implementation
+### 1.4. Data
 
--   Introduce your dataset and your classification problem: where/how do you get the data, what is the target variable; what input variables are; how many observations; how many variables. Description of variables.
+-   **Source.** Where and how did you get the data? Cite the source.
+-   **The target.** What is the target variable, and why is it useful to predict it? Report the number and percentage of each class, to show that the target is balanced.
+-   **Size and variables.** How many observations and how many input variables? Give a table describing each variable (name, type, and meaning).
+-   **Exploration.** Show a few plots or summary statistics, and say what you learned from them.
+-   **Cleaning.** How did you handle missing values and recording errors, and why? Report any variables you removed and why.
+-   **Data partition.** Choose a Train/Validation ratio (e.g., 70/30) and report it. Use **the same ratio** in both SAS and Python.
+
+------------------------------------------------------------------------
+
+### 1.5. SAS Miner Implementation
 
 -   Implement the above models, excluding Adaboost.
 
--   Show your effort to improve the models by trying different hyperparameters and using the below variables selection techniques.
+-   Show your effort to improve the models by trying different hyperparameters and using variable selection. Use **one** variable selection method for each model, but your models together must cover **all** of the methods below (each method is used for at least one model).
 
     -   Principal Component Analysis
     -   Decision Tree
@@ -74,20 +94,27 @@ Explain and give formulas if possible of these metrics for classification model 
     -   Stepwise/Forward/Backward Regression
     -   Metadata node.
 
--   Report the SAS Enterprise Miner diagram
--   Report Train/Validation Ratio for data partition
+This video shows how to implement these variable selection techniques in SAS Enterprise Miner: [Video]()
+
+-   **Include screenshots of your work in SAS Enterprise Miner**, including:
+    -   the SAS Enterprise Miner **diagram**
+    -   the **summary of model performances** (e.g., the output of the Model Comparison node)
+    -   **evidence of your work**: for example, the property settings showing the hyperparameters of each model, the variables kept by each variable selection method, and the results of the different hyperparameters you tried
+
+    Put the most important screenshots in the paper and the rest in the Appendix.
 -   Report the hyperparameters that you use for each model. For example, for random forest how many trees you have, how many variables are considered at each split...
 -   Report and comment on the variable importance rankings of Decision Tree/Gradient Boosting/Random Forest
 
 ------------------------------------------------------------------------
 
-### 1.5. Python Implementation
+### 1.6. Python Implementation
 
-Implement **all** the models in Section 1.2, **including Adaboost**, in Python (`scikit-learn`), using the same dataset.
+Implement **all** the models in Section 1.2, **including Adaboost**, in Python (`scikit-learn`), using the same cleaned dataset as in SAS.
 
--   **Data preparation.** Clean the data and encode categorical variables. Scale the inputs for the models that need it (LASSO, K-Nearest Neighbors, Neural Networks).
+-   **Data partition.** Split the data into training and validation sets with the **same Train/Validation ratio as in SAS** (Section 1.4), stratified on the target. Set a random seed (e.g., `random_state=1`) so that your results can be reproduced.
 
--   **Data partition.** Split the data into training and validation sets with the **same Train/Validation ratio as in SAS**, stratified on the target. Set a random seed (e.g., `random_state=1`) so that your results can be reproduced.
+
+-   **Data preparation.** Encode categorical variables. Scale the inputs for the models that need it (LASSO, K-Nearest Neighbors, Neural Networks), using only the training data to fit the scaler.
 
 -   **Models.** Use these `scikit-learn` models:
 
@@ -117,48 +144,69 @@ You may use AI tools (e.g., ChatGPT, Claude, Copilot) to help you write the Pyth
 
 ------------------------------------------------------------------------
 
-### 1.6. Results
+### 1.7. Results
 
-Report and comment on the results of **both** SAS and Python, on the **validation** data.
+Report and comment on your results on the **validation** data, in two parts: SAS first, then Python.
 
--   **Table of model performance.** Make a table with the **accuracy** and the **F1-score** of **all the models**, in both SAS and Python. (You will need to compute the F1-scores for the SAS models from the confusion matrix.) For example:
+#### Part 1: SAS Results
 
-    | Model | SAS Accuracy | SAS F1 | Python Accuracy (default) | Python F1 (default) | Python Accuracy (tuned) | Python F1 (tuned) |
-    |---------|---------|---------|---------|---------|---------|---------|
-    | Decision tree |  |  |  |  |  |  |
-    | Random forest |  |  |  |  |  |  |
-    | Adaboost | --- | --- |  |  |  |  |
-    | ... |  |  |  |  |  |  |
+-   **Table of model performance.** Make a table with the **accuracy** of all the SAS models, together with their hyperparameters. For example:
 
--   **Tables of the effect of tuning.** For each model, make a table (or a plot) of the accuracy and the F1-score for different values of its hyperparameters. For example, for the random forest:
+    | Model | Hyperparameters | Accuracy |
+    |-------|-----------------|----------|
+    | Decision tree | Max depth = 6 |  |
+    | Random forest | 200 trees, 3 variables at each split |  |
+    | ... |  |  |
 
-    | Number of Trees | Variables at each split | Accuracy | F1-Score |
-    |-----------------|-------------------------|----------|----------|
-    | 50              | 2                       |          |          |
-    | 50              | 4                       |          |          |
-    | 200             | 2                       |          |          |
-    | ...             |                         |          |          |
+-   **Table of model performance with and without variable selection.** For each model, report the variable selection method you used for it (Section 1.5), the number of variables kept, and the accuracy **without** and **with** the variable selection. Every method in Section 1.5 should appear at least once. For example:
+
+    | Model | Variable Selection Method | Number of Variables Kept | Accuracy (no selection) | Accuracy (with selection) |
+    |-------|---------------------------|--------------------------|-------------------------|---------------------------|
+    | Logistic regression | Stepwise Regression |  |  |  |
+    | Neural network | Decision Tree |  |  |  |
+    | K-Nearest Neighbors | Principal Component Analysis |  |  |  |
+    | ... |  |  |  |  |
+
+    Comment on the result: did variable selection improve the models? For which models did it help the most? Which variables were selected by most methods?
+
+-   **Tables of the effect of tuning.** For each SAS model, make a table (or a plot) of the accuracy for the different values of its hyperparameters that you tried. For example, for the gradient boosting:
+
+    | Number of Iterations | Shrinkage (Learning Rate) | Accuracy |
+    |----------------------|---------------------------|----------|
+    | 50                   | 0.1                       |          |
+    | 50                   | 0.01                      |          |
+    | 200                  | 0.1                       |          |
+    | ...                  |                           |          |
+
+-   **Comment on the effect of tuning the hyperparameters on the model performances.** Which hyperparameters made the biggest difference? How much did tuning improve each model compared with its default settings? Did you see overfitting?
+
+#### Part 2: Python Results
+
+-   **Table of model performance.** Make a table with the **accuracy** of **all the models**, with the default hyperparameters and with the tuned hyperparameters. For example:
+
+    | Model | Best Hyperparameters | Accuracy (default) | Accuracy (tuned) |
+    |-------|----------------------|--------------------|------------------|
+    | Decision tree |  |  |  |
+    | Random forest |  |  |  |
+    | Adaboost |  |  |  |
+    | ... |  |  |  |
+
+-   **Tables of the effect of tuning.** For each model, make a table (or a plot) of the accuracy for different values of its hyperparameters. For example, for the random forest:
+
+    | Number of Trees | Variables at each split | Accuracy |
+    |-----------------|-------------------------|----------|
+    | 50              | 2                       |          |
+    | 50              | 4                       |          |
+    | 200             | 2                       |          |
+    | ...             |                         |          |
 
 -   **Comment on the effect of tuning the hyperparameters on the model performances.** For example:
 
     -   Which hyperparameters made the biggest difference? Which made almost no difference?
     -   How much did tuning improve each model compared with its default settings?
     -   Did you see overfitting, e.g., a deep tree or too many neurons that does well on the training data but worse on the validation data?
-    -   Do accuracy and F1-score agree on which model is best? If not, why?
 
--   **Table of variable selection.** For each variable selection technique you used (Section 1.4), report the number of variables kept, and the accuracy and F1-score of the models built on them. Include a row with no variable selection (all variables) for comparison. For example:
-
-    | Variable Selection | Number of Variables | Model | Accuracy | F1-Score |
-    |--------------------|---------------------|-------|----------|----------|
-    | None (all variables) |                   | Neural Network |   |   |
-    | Decision Tree      |                     | Neural Network |   |   |
-    | LASSO              |                     | Neural Network |   |   |
-    | Stepwise Regression |                    | Logistic Regression |   |   |
-    | ...                |                     |       |          |          |
-
-    Comment on the result: did variable selection improve the models? Which variables were selected by most techniques?
-
--   Report and comment on the comparison of ROC curves (ROC Index / AUC) of the models.
+-   Report and comment on the comparison of ROC curves (AUC) of the Python models.
 
 -   **SAS vs. Python.** Are the results of the same model close in SAS and Python? If not, give possible reasons (e.g., default settings, different data partitions, how missing values are handled).
 
@@ -168,20 +216,20 @@ Comment on the result of your effort.
 
 ------------------------------------------------------------------------
 
-### 1.7. Conclusion
+### 1.8. Conclusion
 
 -   Summarize what you have done in this project.\
 -   Suggest on how the project can be improved and the future research direction.
 
 ------------------------------------------------------------------------
 
-### 1.8. Appendix.
+### 1.9. Appendix.
 
-Include any supplement documents, and the **AI-use statement** (Section 1.5).
+Include any supplement documents, and the **AI-use statement** (Section 1.6).
 
 ------------------------------------------------------------------------
 
-### 1.9. References.
+### 1.10. References.
 
 Cite any papers and sources that you used.
 
@@ -195,19 +243,17 @@ Present the project in the final exam day. Every member of the group should pres
 
 -   Describe your classification problem: what is the target variable, why it may be useful to predict that variable, i.e. who might be interested in your models?
 
--   Show your SAS diagram and your Python results: how changing the hyperparameters affects the accuracy and F1-score, how variable selections change the accuracy, which variables are the most important, what is the final model you select and so on.
+-   Show your SAS diagram and your Python results: how changing the hyperparameters affects the accuracy, how variable selections change the accuracy, which variables are the most important, what is the final model you select and so on.
 
 -   Compare SAS and Python: are the results similar?
 
 -   Discuss the findings and limitation of the project. What you would do if you have more time for this project? Discuss any future research direction coming out of this project.
 
-During the questions, any group member may be asked to explain any part of the paper or the Python code.
-
 ------------------------------------------------------------------------
 
 ## 3. What to Submit
 
--   The paper (PDF)
+-   The paper (PDF), including the SAS Enterprise Miner screenshots
 -   The Python notebook (`.ipynb`) and an HTML export of the run notebook
--   The dataset (CSV)
+-   The cleaned dataset (CSV)
 -   The presentation slides (PDF)

@@ -2299,12 +2299,13 @@ body { padding-top: 2.5rem; }
   <li><a href="#introduction-of-machine-learning-and-your-problem" id="toc-introduction-of-machine-learning-and-your-problem" class="nav-link" data-scroll-target="#introduction-of-machine-learning-and-your-problem">1.1. Introduction of Machine Learning and your problem</a></li>
   <li><a href="#predictive-modeling-explained." id="toc-predictive-modeling-explained." class="nav-link" data-scroll-target="#predictive-modeling-explained.">1.2. Predictive Modeling Explained.</a></li>
   <li><a href="#model-evaluation" id="toc-model-evaluation" class="nav-link" data-scroll-target="#model-evaluation">1.3. Model Evaluation</a></li>
-  <li><a href="#sas-miner-implementation" id="toc-sas-miner-implementation" class="nav-link" data-scroll-target="#sas-miner-implementation">1.4. SAS Miner Implementation</a></li>
-  <li><a href="#python-implementation" id="toc-python-implementation" class="nav-link" data-scroll-target="#python-implementation">1.5. Python Implementation</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">1.6. Results</a></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">1.7. Conclusion</a></li>
-  <li><a href="#appendix." id="toc-appendix." class="nav-link" data-scroll-target="#appendix.">1.8. Appendix.</a></li>
-  <li><a href="#references." id="toc-references." class="nav-link" data-scroll-target="#references.">1.9. References.</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">1.4. Data</a></li>
+  <li><a href="#sas-miner-implementation" id="toc-sas-miner-implementation" class="nav-link" data-scroll-target="#sas-miner-implementation">1.5. SAS Miner Implementation</a></li>
+  <li><a href="#python-implementation" id="toc-python-implementation" class="nav-link" data-scroll-target="#python-implementation">1.6. Python Implementation</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">1.7. Results</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">1.8. Conclusion</a></li>
+  <li><a href="#appendix." id="toc-appendix." class="nav-link" data-scroll-target="#appendix.">1.9. Appendix.</a></li>
+  <li><a href="#references." id="toc-references." class="nav-link" data-scroll-target="#references.">1.10. References.</a></li>
   </ul></li>
   <li><a href="#presentation-component-50" id="toc-presentation-component-50" class="nav-link" data-scroll-target="#presentation-component-50">2. Presentation Component (50%):</a></li>
   <li><a href="#what-to-submit" id="toc-what-to-submit" class="nav-link" data-scroll-target="#what-to-submit">3. What to Submit</a></li>
@@ -2334,6 +2335,25 @@ body { padding-top: 2.5rem; }
 
 <p>This is a project on binary classification. You will build and tune models in <strong>SAS Enterprise Miner</strong> and in <strong>Python</strong>, and compare the results. The project has two components: a <em>written component</em> and a <em>presentation component</em>. You can work in a group of no more than three.</p>
 <p><strong>Dataset</strong>: Your dataset should have at least 7 variables, at least 500 rows and be different from any dataset that has been used in the class. The target variable should be binary and <strong>balanced</strong>: the smaller class should make up at least 30% of the rows. (With a very unbalanced target, a model that always predicts the larger class already has a high accuracy, which makes the models hard to compare.)</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Use of AI
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You may use AI tools (e.g., ChatGPT, Claude, Copilot) to assist with the <strong>writing</strong> and the <strong>Python coding</strong> of this project.</p>
+<ul>
+<li><strong>Writing.</strong> You are responsible for everything in your paper, and you must understand what you write. During the presentation, you may be asked questions to check your understanding of your writing.</li>
+<li><strong>Python coding.</strong> You must know which part of the code to change to adjust a model, for example to change a hyperparameter or the train/validation split ratio. You must also understand the results of your models.</li>
+<li><strong>SAS.</strong> The SAS Enterprise Miner implementation must be done <strong>by you, without AI help</strong>.</li>
+</ul>
+<p>Include an <strong>AI-use statement</strong> in the Appendix (see Section 1.6).</p>
+</div>
+</div>
 <hr>
 <section id="written-component-50" class="level2">
 <h2 class="anchored" data-anchor-id="written-component-50">1. Written Component (50%):</h2>
@@ -2375,18 +2395,28 @@ body { padding-top: 2.5rem; }
 <li>Accuracy and Misclassification</li>
 <li>Sensitivity</li>
 <li>Specificity</li>
-<li>F1-Score</li>
 <li>Explain ROC and ROC Index (AUC).</li>
 <li>Cumulative lift, cumulative % response</li>
 </ul>
 <hr>
 </section>
-<section id="sas-miner-implementation" class="level3">
-<h3 class="anchored" data-anchor-id="sas-miner-implementation">1.4. SAS Miner Implementation</h3>
+<section id="data" class="level3">
+<h3 class="anchored" data-anchor-id="data">1.4. Data</h3>
 <ul>
-<li><p>Introduce your dataset and your classification problem: where/how do you get the data, what is the target variable; what input variables are; how many observations; how many variables. Description of variables.</p></li>
+<li><strong>Source.</strong> Where and how did you get the data? Cite the source.</li>
+<li><strong>The target.</strong> What is the target variable, and why is it useful to predict it? Report the number and percentage of each class, to show that the target is balanced.</li>
+<li><strong>Size and variables.</strong> How many observations and how many input variables? Give a table describing each variable (name, type, and meaning).</li>
+<li><strong>Exploration.</strong> Show a few plots or summary statistics, and say what you learned from them.</li>
+<li><strong>Cleaning.</strong> How did you handle missing values and recording errors, and why? Report any variables you removed and why.</li>
+<li><strong>Data partition.</strong> Choose a Train/Validation ratio (e.g., 70/30) and report it. Use <strong>the same ratio</strong> in both SAS and Python.</li>
+</ul>
+<hr>
+</section>
+<section id="sas-miner-implementation" class="level3">
+<h3 class="anchored" data-anchor-id="sas-miner-implementation">1.5. SAS Miner Implementation</h3>
+<ul>
 <li><p>Implement the above models, excluding Adaboost.</p></li>
-<li><p>Show your effort to improve the models by trying different hyperparameters and using the below variables selection techniques.</p>
+<li><p>Show your effort to improve the models by trying different hyperparameters and using variable selection. Use <strong>one</strong> variable selection method for each model, but your models together must cover <strong>all</strong> of the methods below (each method is used for at least one model).</p>
 <ul>
 <li>Principal Component Analysis</li>
 <li>Decision Tree</li>
@@ -2394,19 +2424,27 @@ body { padding-top: 2.5rem; }
 <li>Stepwise/Forward/Backward Regression</li>
 <li>Metadata node.</li>
 </ul></li>
-<li><p>Report the SAS Enterprise Miner diagram</p></li>
-<li><p>Report Train/Validation Ratio for data partition</p></li>
-<li><p>Report the hyperparameters that you use for each model. For example, for random forest how many trees you have, how many variables are considered at each split…</p></li>
-<li><p>Report and comment on the variable importance rankings of Decision Tree/Gradient Boosting/Random Forest</p></li>
+</ul>
+<p>This video shows how to implement these variable selection techniques in SAS Enterprise Miner: <a href>Video</a></p>
+<ul>
+<li><strong>Include screenshots of your work in SAS Enterprise Miner</strong>, including:
+<ul>
+<li>the SAS Enterprise Miner <strong>diagram</strong></li>
+<li>the <strong>summary of model performances</strong> (e.g., the output of the Model Comparison node)</li>
+<li><strong>evidence of your work</strong>: for example, the property settings showing the hyperparameters of each model, the variables kept by each variable selection method, and the results of the different hyperparameters you tried</li>
+</ul>
+Put the most important screenshots in the paper and the rest in the Appendix.</li>
+<li>Report the hyperparameters that you use for each model. For example, for random forest how many trees you have, how many variables are considered at each split…</li>
+<li>Report and comment on the variable importance rankings of Decision Tree/Gradient Boosting/Random Forest</li>
 </ul>
 <hr>
 </section>
 <section id="python-implementation" class="level3">
-<h3 class="anchored" data-anchor-id="python-implementation">1.5. Python Implementation</h3>
-<p>Implement <strong>all</strong> the models in Section 1.2, <strong>including Adaboost</strong>, in Python (<code>scikit-learn</code>), using the same dataset.</p>
+<h3 class="anchored" data-anchor-id="python-implementation">1.6. Python Implementation</h3>
+<p>Implement <strong>all</strong> the models in Section 1.2, <strong>including Adaboost</strong>, in Python (<code>scikit-learn</code>), using the same cleaned dataset as in SAS.</p>
 <ul>
-<li><p><strong>Data preparation.</strong> Clean the data and encode categorical variables. Scale the inputs for the models that need it (LASSO, K-Nearest Neighbors, Neural Networks).</p></li>
-<li><p><strong>Data partition.</strong> Split the data into training and validation sets with the <strong>same Train/Validation ratio as in SAS</strong>, stratified on the target. Set a random seed (e.g., <code>random_state=1</code>) so that your results can be reproduced.</p></li>
+<li><p><strong>Data partition.</strong> Split the data into training and validation sets with the <strong>same Train/Validation ratio as in SAS</strong> (Section 1.4), stratified on the target. Set a random seed (e.g., <code>random_state=1</code>) so that your results can be reproduced.</p></li>
+<li><p><strong>Data preparation.</strong> Encode categorical variables. Scale the inputs for the models that need it (LASSO, K-Nearest Neighbors, Neural Networks), using only the training data to fit the scaler.</p></li>
 <li><p><strong>Models.</strong> Use these <code>scikit-learn</code> models:</p>
 <table class="caption-top table">
 <colgroup>
@@ -2474,37 +2512,139 @@ body { padding-top: 2.5rem; }
 <hr>
 </section>
 <section id="results" class="level3">
-<h3 class="anchored" data-anchor-id="results">1.6. Results</h3>
-<p>Report and comment on the results of <strong>both</strong> SAS and Python, on the <strong>validation</strong> data.</p>
+<h3 class="anchored" data-anchor-id="results">1.7. Results</h3>
+<p>Report and comment on your results on the <strong>validation</strong> data, in two parts: SAS first, then Python.</p>
+<section id="part-1-sas-results" class="level4">
+<h4 class="anchored" data-anchor-id="part-1-sas-results">Part 1: SAS Results</h4>
 <ul>
-<li><p><strong>Table of model performance.</strong> Make a table with the <strong>accuracy</strong> and the <strong>F1-score</strong> of <strong>all the models</strong>, in both SAS and Python. (You will need to compute the F1-scores for the SAS models from the confusion matrix.) For example:</p>
+<li><p><strong>Table of model performance.</strong> Make a table with the <strong>accuracy</strong> of all the SAS models, together with their hyperparameters. For example:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Model</th>
-<th>SAS Accuracy</th>
-<th>SAS F1</th>
-<th>Python Accuracy (default)</th>
-<th>Python F1 (default)</th>
-<th>Python Accuracy (tuned)</th>
-<th>Python F1 (tuned)</th>
+<th>Hyperparameters</th>
+<th>Accuracy</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Decision tree</td>
+<td>Max depth = 6</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Random forest</td>
+<td>200 trees, 3 variables at each split</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>…</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Table of model performance with and without variable selection.</strong> For each model, report the variable selection method you used for it (Section 1.5), the number of variables kept, and the accuracy <strong>without</strong> and <strong>with</strong> the variable selection. Every method in Section 1.5 should appear at least once. For example:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 24%">
+<col style="width: 23%">
+<col style="width: 22%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Variable Selection Method</th>
+<th>Number of Variables Kept</th>
+<th>Accuracy (no selection)</th>
+<th>Accuracy (with selection)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Logistic regression</td>
+<td>Stepwise Regression</td>
 <td></td>
 <td></td>
 <td></td>
+</tr>
+<tr class="even">
+<td>Neural network</td>
+<td>Decision Tree</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>K-Nearest Neighbors</td>
+<td>Principal Component Analysis</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>…</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Comment on the result: did variable selection improve the models? For which models did it help the most? Which variables were selected by most methods?</p></li>
+<li><p><strong>Tables of the effect of tuning.</strong> For each SAS model, make a table (or a plot) of the accuracy for the different values of its hyperparameters that you tried. For example, for the gradient boosting:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Number of Iterations</th>
+<th>Shrinkage (Learning Rate)</th>
+<th>Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>50</td>
+<td>0.1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>0.01</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>200</td>
+<td>0.1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>…</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Comment on the effect of tuning the hyperparameters on the model performances.</strong> Which hyperparameters made the biggest difference? How much did tuning improve each model compared with its default settings? Did you see overfitting?</p></li>
+</ul>
+</section>
+<section id="part-2-python-results" class="level4">
+<h4 class="anchored" data-anchor-id="part-2-python-results">Part 2: Python Results</h4>
+<ul>
+<li><p><strong>Table of model performance.</strong> Make a table with the <strong>accuracy</strong> of <strong>all the models</strong>, with the default hyperparameters and with the tuned hyperparameters. For example:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Best Hyperparameters</th>
+<th>Accuracy (default)</th>
+<th>Accuracy (tuned)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Decision tree</td>
 <td></td>
 <td></td>
 <td></td>
@@ -2514,15 +2654,9 @@ body { padding-top: 2.5rem; }
 <td></td>
 <td></td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
 </tr>
 <tr class="odd">
 <td>Adaboost</td>
-<td>—</td>
-<td>—</td>
-<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -2532,20 +2666,16 @@ body { padding-top: 2.5rem; }
 <td></td>
 <td></td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
 </tr>
 </tbody>
 </table></li>
-<li><p><strong>Tables of the effect of tuning.</strong> For each model, make a table (or a plot) of the accuracy and the F1-score for different values of its hyperparameters. For example, for the random forest:</p>
+<li><p><strong>Tables of the effect of tuning.</strong> For each model, make a table (or a plot) of the accuracy for different values of its hyperparameters. For example, for the random forest:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Number of Trees</th>
 <th>Variables at each split</th>
 <th>Accuracy</th>
-<th>F1-Score</th>
 </tr>
 </thead>
 <tbody>
@@ -2553,23 +2683,19 @@ body { padding-top: 2.5rem; }
 <td>50</td>
 <td>2</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="even">
 <td>50</td>
 <td>4</td>
-<td></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>200</td>
 <td>2</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="even">
 <td>…</td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
@@ -2580,74 +2706,17 @@ body { padding-top: 2.5rem; }
 <li>Which hyperparameters made the biggest difference? Which made almost no difference?</li>
 <li>How much did tuning improve each model compared with its default settings?</li>
 <li>Did you see overfitting, e.g., a deep tree or too many neurons that does well on the training data but worse on the validation data?</li>
-<li>Do accuracy and F1-score agree on which model is best? If not, why?</li>
 </ul></li>
-<li><p><strong>Table of variable selection.</strong> For each variable selection technique you used (Section 1.4), report the number of variables kept, and the accuracy and F1-score of the models built on them. Include a row with no variable selection (all variables) for comparison. For example:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 29%">
-<col style="width: 30%">
-<col style="width: 10%">
-<col style="width: 14%">
-<col style="width: 14%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Variable Selection</th>
-<th>Number of Variables</th>
-<th>Model</th>
-<th>Accuracy</th>
-<th>F1-Score</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>None (all variables)</td>
-<td></td>
-<td>Neural Network</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Decision Tree</td>
-<td></td>
-<td>Neural Network</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>LASSO</td>
-<td></td>
-<td>Neural Network</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Stepwise Regression</td>
-<td></td>
-<td>Logistic Regression</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>…</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>Comment on the result: did variable selection improve the models? Which variables were selected by most techniques?</p></li>
-<li><p>Report and comment on the comparison of ROC curves (ROC Index / AUC) of the models.</p></li>
+<li><p>Report and comment on the comparison of ROC curves (AUC) of the Python models.</p></li>
 <li><p><strong>SAS vs. Python.</strong> Are the results of the same model close in SAS and Python? If not, give possible reasons (e.g., default settings, different data partitions, how missing values are handled).</p></li>
 <li><p><strong>Final model.</strong> Which model do you select as your final model, and why?</p></li>
 </ul>
 <p>Comment on the result of your effort.</p>
 <hr>
 </section>
+</section>
 <section id="conclusion" class="level3">
-<h3 class="anchored" data-anchor-id="conclusion">1.7. Conclusion</h3>
+<h3 class="anchored" data-anchor-id="conclusion">1.8. Conclusion</h3>
 <ul>
 <li>Summarize what you have done in this project.<br>
 </li>
@@ -2656,12 +2725,12 @@ body { padding-top: 2.5rem; }
 <hr>
 </section>
 <section id="appendix." class="level3">
-<h3 class="anchored" data-anchor-id="appendix.">1.8. Appendix.</h3>
-<p>Include any supplement documents, and the <strong>AI-use statement</strong> (Section 1.5).</p>
+<h3 class="anchored" data-anchor-id="appendix.">1.9. Appendix.</h3>
+<p>Include any supplement documents, and the <strong>AI-use statement</strong> (Section 1.6).</p>
 <hr>
 </section>
 <section id="references." class="level3">
-<h3 class="anchored" data-anchor-id="references.">1.9. References.</h3>
+<h3 class="anchored" data-anchor-id="references.">1.10. References.</h3>
 <p>Cite any papers and sources that you used.</p>
 <hr>
 </section>
@@ -2672,19 +2741,18 @@ body { padding-top: 2.5rem; }
 <ul>
 <li><p>Introduce the dataset: where/how do you get the data, how many observations; how many variables. Description of variables. How did you clean and what did you do to the data before importing it to SAS Miner and Python.</p></li>
 <li><p>Describe your classification problem: what is the target variable, why it may be useful to predict that variable, i.e. who might be interested in your models?</p></li>
-<li><p>Show your SAS diagram and your Python results: how changing the hyperparameters affects the accuracy and F1-score, how variable selections change the accuracy, which variables are the most important, what is the final model you select and so on.</p></li>
+<li><p>Show your SAS diagram and your Python results: how changing the hyperparameters affects the accuracy, how variable selections change the accuracy, which variables are the most important, what is the final model you select and so on.</p></li>
 <li><p>Compare SAS and Python: are the results similar?</p></li>
 <li><p>Discuss the findings and limitation of the project. What you would do if you have more time for this project? Discuss any future research direction coming out of this project.</p></li>
 </ul>
-<p>During the questions, any group member may be asked to explain any part of the paper or the Python code.</p>
 <hr>
 </section>
 <section id="what-to-submit" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-submit">3. What to Submit</h2>
 <ul>
-<li>The paper (PDF)</li>
+<li>The paper (PDF), including the SAS Enterprise Miner screenshots</li>
 <li>The Python notebook (<code>.ipynb</code>) and an HTML export of the run notebook</li>
-<li>The dataset (CSV)</li>
+<li>The cleaned dataset (CSV)</li>
 <li>The presentation slides (PDF)</li>
 </ul>
 </section>
