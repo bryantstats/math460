@@ -1,0 +1,213 @@
+---
+title: "Math 460 Final Project: Classification with SAS Enterprise Miner and Python"
+format:
+  html:
+    toc: true
+    html-math-method: katex
+    css: ../styles.css
+    embed-resources: true
+
+editor: visual
+---
+
+This is a project on binary classification. You will build and tune models in **SAS Enterprise Miner** and in **Python**, and compare the results. The project has two components: a *written component* and a *presentation component*. You can work in a group of no more than three.
+
+**Dataset**: Your dataset should have at least 7 variables, at least 500 rows and be different from any dataset that has been used in the class. The target variable should be binary and **balanced**: the smaller class should make up at least 30% of the rows. (With a very unbalanced target, a model that always predicts the larger class already has a high accuracy, which makes the models hard to compare.)
+
+------------------------------------------------------------------------
+
+## 1. Written Component (50%):
+
+You are asked to complete a [RESEARCH PAPER]{.underline}. Your paper should have a **title**; an **abstract** and **references.** Your paper should also include the following sections.
+
+------------------------------------------------------------------------
+
+### 1.1. Introduction of Machine Learning and your problem
+
+-   Overview of machine learning; supervised learning; unsupervised learning; classification; regression.\
+-   Address the importance of supervised learning and give some real-life examples.
+-   Describe your problem: what you want to predict?\
+-   Summarize what you do in this paper. Mention your findings in the project.
+
+------------------------------------------------------------------------
+
+### 1.2. Predictive Modeling Explained.
+
+-   Describe the process of building a predictive model: Data partition, training model and validating/testing model. Explain the issue of overfitting. What is model tuning and why one should do it?
+
+-   Introduce and Explain the following models. For each model explain the given hyperparameters in the parentheses and how the hyperparameters could affect model's performance. Discuss pros and cons of the models.
+
+    -   Decision tree (Number of Leaves or the depth)
+    -   Random forest (Number of Trees, Number of Variables considered at each split)
+    -   Adaboost (Number of rounds, Learning Rate)
+    -   Gradient boosting (Number of rounds, Learning Rate)
+    -   Logistic regression, LASSO (Penalty strength)
+    -   K-Nearest Neighbors (Number of nearest neighbors)
+    -   Neural Networks (Number of layers, number of neurons, activation functions)
+
+------------------------------------------------------------------------
+
+### 1.3. Model Evaluation
+
+Explain and give formulas if possible of these metrics for classification model evaluation:
+
+-   Accuracy and Misclassification
+-   Sensitivity
+-   Specificity
+-   F1-Score
+-   Explain ROC and ROC Index (AUC).
+-   Cumulative lift, cumulative % response
+
+------------------------------------------------------------------------
+
+### 1.4. SAS Miner Implementation
+
+-   Introduce your dataset and your classification problem: where/how do you get the data, what is the target variable; what input variables are; how many observations; how many variables. Description of variables.
+
+-   Implement the above models, excluding Adaboost.
+
+-   Show your effort to improve the models by trying different hyperparameters and using the below variables selection techniques.
+
+    -   Principal Component Analysis
+    -   Decision Tree
+    -   LASSO
+    -   Stepwise/Forward/Backward Regression
+    -   Metadata node.
+
+-   Report the SAS Enterprise Miner diagram
+-   Report Train/Validation Ratio for data partition
+-   Report the hyperparameters that you use for each model. For example, for random forest how many trees you have, how many variables are considered at each split...
+-   Report and comment on the variable importance rankings of Decision Tree/Gradient Boosting/Random Forest
+
+------------------------------------------------------------------------
+
+### 1.5. Python Implementation
+
+Implement **all** the models in Section 1.2, **including Adaboost**, in Python (`scikit-learn`), using the same dataset.
+
+-   **Data preparation.** Clean the data and encode categorical variables. Scale the inputs for the models that need it (LASSO, K-Nearest Neighbors, Neural Networks).
+
+-   **Data partition.** Split the data into training and validation sets with the **same Train/Validation ratio as in SAS**, stratified on the target. Set a random seed (e.g., `random_state=1`) so that your results can be reproduced.
+
+-   **Models.** Use these `scikit-learn` models:
+
+    | Model | Python |
+    |------------------------------------|------------------------------------|
+    | Decision tree | `DecisionTreeClassifier` |
+    | Random forest | `RandomForestClassifier` |
+    | Adaboost | `AdaBoostClassifier` |
+    | Gradient boosting | `GradientBoostingClassifier` |
+    | Logistic regression, LASSO | `LogisticRegression` (with `penalty="l1"` for LASSO) |
+    | K-Nearest Neighbors | `KNeighborsClassifier` |
+    | Neural Networks | `MLPClassifier` |
+
+-   **Tuning.** For each model, first fit it with the default hyperparameters. Then tune the hyperparameters listed in Section 1.2, using cross-validation on the training set (`GridSearchCV` or `RandomizedSearchCV`). Report the values you tried and the best values found.
+
+-   **Variable importance.** Report and comment on the variable importance of the Random Forest and Gradient Boosting, and on the variables that LASSO keeps and removes. Do they agree with SAS?
+
+::: callout-note
+## Using AI for coding
+
+You may use AI tools (e.g., ChatGPT, Claude, Copilot) to help you write the Python code. However:
+
+-   You are responsible for your code.
+-   Check the AI's code carefully. A common mistake is to tune or scale using the validation data, which makes the results look better than they really are.
+-   In the Appendix, include an **AI-use statement**: which tool(s) you used, two or three examples of what you asked, and anything the AI got wrong that you had to fix.
+:::
+
+------------------------------------------------------------------------
+
+### 1.6. Results
+
+Report and comment on the results of **both** SAS and Python, on the **validation** data.
+
+-   **Table of model performance.** Make a table with the **accuracy** and the **F1-score** of **all the models**, in both SAS and Python. (You will need to compute the F1-scores for the SAS models from the confusion matrix.) For example:
+
+    | Model | SAS Accuracy | SAS F1 | Python Accuracy (default) | Python F1 (default) | Python Accuracy (tuned) | Python F1 (tuned) |
+    |---------|---------|---------|---------|---------|---------|---------|
+    | Decision tree |  |  |  |  |  |  |
+    | Random forest |  |  |  |  |  |  |
+    | Adaboost | --- | --- |  |  |  |  |
+    | ... |  |  |  |  |  |  |
+
+-   **Tables of the effect of tuning.** For each model, make a table (or a plot) of the accuracy and the F1-score for different values of its hyperparameters. For example, for the random forest:
+
+    | Number of Trees | Variables at each split | Accuracy | F1-Score |
+    |-----------------|-------------------------|----------|----------|
+    | 50              | 2                       |          |          |
+    | 50              | 4                       |          |          |
+    | 200             | 2                       |          |          |
+    | ...             |                         |          |          |
+
+-   **Comment on the effect of tuning the hyperparameters on the model performances.** For example:
+
+    -   Which hyperparameters made the biggest difference? Which made almost no difference?
+    -   How much did tuning improve each model compared with its default settings?
+    -   Did you see overfitting, e.g., a deep tree or too many neurons that does well on the training data but worse on the validation data?
+    -   Do accuracy and F1-score agree on which model is best? If not, why?
+
+-   **Table of variable selection.** For each variable selection technique you used (Section 1.4), report the number of variables kept, and the accuracy and F1-score of the models built on them. Include a row with no variable selection (all variables) for comparison. For example:
+
+    | Variable Selection | Number of Variables | Model | Accuracy | F1-Score |
+    |--------------------|---------------------|-------|----------|----------|
+    | None (all variables) |                   | Neural Network |   |   |
+    | Decision Tree      |                     | Neural Network |   |   |
+    | LASSO              |                     | Neural Network |   |   |
+    | Stepwise Regression |                    | Logistic Regression |   |   |
+    | ...                |                     |       |          |          |
+
+    Comment on the result: did variable selection improve the models? Which variables were selected by most techniques?
+
+-   Report and comment on the comparison of ROC curves (ROC Index / AUC) of the models.
+
+-   **SAS vs. Python.** Are the results of the same model close in SAS and Python? If not, give possible reasons (e.g., default settings, different data partitions, how missing values are handled).
+
+-   **Final model.** Which model do you select as your final model, and why?
+
+Comment on the result of your effort.
+
+------------------------------------------------------------------------
+
+### 1.7. Conclusion
+
+-   Summarize what you have done in this project.\
+-   Suggest on how the project can be improved and the future research direction.
+
+------------------------------------------------------------------------
+
+### 1.8. Appendix.
+
+Include any supplement documents, and the **AI-use statement** (Section 1.5).
+
+------------------------------------------------------------------------
+
+### 1.9. References.
+
+Cite any papers and sources that you used.
+
+------------------------------------------------------------------------
+
+## 2. Presentation Component (50%):
+
+Present the project in the final exam day. Every member of the group should present a part. You could follow the below guideline:
+
+-   Introduce the dataset: where/how do you get the data, how many observations; how many variables. Description of variables. How did you clean and what did you do to the data before importing it to SAS Miner and Python.
+
+-   Describe your classification problem: what is the target variable, why it may be useful to predict that variable, i.e. who might be interested in your models?
+
+-   Show your SAS diagram and your Python results: how changing the hyperparameters affects the accuracy and F1-score, how variable selections change the accuracy, which variables are the most important, what is the final model you select and so on.
+
+-   Compare SAS and Python: are the results similar?
+
+-   Discuss the findings and limitation of the project. What you would do if you have more time for this project? Discuss any future research direction coming out of this project.
+
+During the questions, any group member may be asked to explain any part of the paper or the Python code.
+
+------------------------------------------------------------------------
+
+## 3. What to Submit
+
+-   The paper (PDF)
+-   The Python notebook (`.ipynb`) and an HTML export of the run notebook
+-   The dataset (CSV)
+-   The presentation slides (PDF)
