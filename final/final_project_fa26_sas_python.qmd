@@ -99,10 +99,10 @@ Explain and give formulas if possible of these metrics for classification model 
 
 -   **Slides:** [Basic Tasks in SAS Enterprise Miner](https://bryantstats.github.io/math460/final/sas_em_slides_fa26.html). Step-by-step screens for creating a project, a diagram and a data source; partitioning and imputing the data; setting up the models and their tuning parameters; and the five variable selection methods. They show *how* to do these tasks; what you must do and report is in this section.
 -   **Videos** from the class:
+    -   [Variable selection methods](https://bryant.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=009b2ef6-5a7e-41d0-892d-b0c901424257)
     -   [Decision trees](https://bryant.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=59129bd3-7152-4f94-9988-b36001446e0f) (Assignment 3)
     -   [Ensemble models: random forest and gradient boosting](https://bryant.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=ee838c52-d785-40c9-8a2a-b37c01468094) (Assignment 5)
     -   [LASSO and neural networks](https://bryant.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=cfb3a288-cf3f-4c18-ac81-b0b201372c17) (Assignment 9)
-    -   [Variable selection methods](https://bryant.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=009b2ef6-5a7e-41d0-892d-b0c901424257)
 :::
 
 -   **Include screenshots of your work in SAS Enterprise Miner**, including:
