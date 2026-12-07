@@ -1,6 +1,6 @@
 ---
-title: "SAS Enterprise Miner: Final Project Walkthrough"
-subtitle: "Step-by-step instructions for the SAS implementation"
+title: "Basic Tasks in SAS Enterprise Miner"
+subtitle: "Step-by-step screens: project, data, partition, models and variable selection"
 author: "Son Nguyen"
 format:
   revealjs:
@@ -14,7 +14,7 @@ format:
     scrollable: true
     embed-resources: true
     menu: true
-    footer: "SAS Enterprise Miner: final project"
+    footer: "Basic Tasks in SAS Enterprise Miner"
     include-in-header:
       text: |
         <style>
@@ -43,7 +43,8 @@ format:
 
 ## How to use these slides
 
-- These slides replace the video for the **SAS Enterprise Miner** part of the final project.
+- These slides show how to do some **basic tasks** in **SAS Enterprise Miner**: create a project, a diagram and a data source; partition and impute the data; set up the models and their tuning parameters; and select variables.
+- They show **how** to do each task, not what your project must include. For that, follow the project instructions.
 - Each slide shows a screen from **SAS Enterprise Miner 15.2** and what to do on it.
 - A [red box]{.red} on a screenshot marks **where to click or type**. A number next to it gives the order.
 
