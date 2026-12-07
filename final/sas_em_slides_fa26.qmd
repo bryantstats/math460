@@ -1,0 +1,1239 @@
+---
+title: "SAS Enterprise Miner: Final Project Walkthrough"
+subtitle: "Step-by-step instructions for the SAS implementation"
+author: "Son Nguyen"
+format:
+  revealjs:
+    theme: default
+    slide-number: true
+    transition: none
+    center: false
+    width: 1600
+    height: 900
+    margin: 0.04
+    scrollable: true
+    embed-resources: true
+    menu: true
+    footer: "SAS Enterprise Miner: final project"
+    include-in-header:
+      text: |
+        <style>
+          #title-slide { background: #FAC18A; }
+          .reveal .slides section h2 {
+            background: #FAC18A; color: #ffffff;
+            padding: 0.25em 0.6em; margin-bottom: 0.5em; font-size: 1.2em;
+          }
+          .reveal h1 { color: #B8621B; }
+          .reveal p, .reveal li { font-size: 0.68em; margin: 0.3em 0; }
+          .reveal li p, .reveal li li { font-size: 1em; }
+          .reveal table { font-size: 0.6em; margin: 0.3em auto; }
+          .reveal table th, .reveal table td { padding: 3px 14px; text-align: center; }
+          .reveal .slides section img { max-height: 640px !important; width: auto !important; max-width: 100% !important; object-fit: contain; display: block; margin: 0 auto; border: 1px solid #ccc; }
+          .reveal .key { background:#eaf7ee; border-left:6px solid #1a7f37; padding:0.4em 0.8em; margin:0.5em 0; font-size:0.68em; }
+          .reveal .key p { font-size: 1em; }
+          .reveal .check { background:#eef3ff; border-left:6px solid #1f4fd8; padding:0.4em 0.8em; margin:0.5em 0; font-size:0.68em; }
+          .reveal .check p { font-size: 1em; }
+          .reveal .warn { background:#fdecea; border-left:6px solid #b5302a; padding:0.4em 0.8em; margin:0.5em 0; font-size:0.68em; }
+          .reveal .warn p { font-size: 1em; }
+          .reveal .key li, .reveal .check li, .reveal .warn li { font-size: 1em; }
+          .reveal .note { font-size: 0.55em; color: #666; }
+          .reveal .red { color: #dc1e1e; font-weight: bold; }
+        </style>
+---
+
+## How to use these slides
+
+- These slides replace the video for the **SAS Enterprise Miner** part of the final project.
+- Each slide shows a screen from **SAS Enterprise Miner 15.2** and what to do on it.
+- A [red box]{.red} on a screenshot marks **where to click or type**. A number next to it gives the order.
+
+::: warn
+The SAS implementation must be done **by you, without AI help**.
+:::
+
+# Part 1: Open SAS Enterprise Miner and create a project
+
+## 1.1 Launch Enterprise Miner
+
+:::: {.columns}
+::: {.column width="34%"}
+1. From the Windows **Start** menu, open **SAS Enterprise Miner 15.2**.
+2. Wait for the **Welcome to Enterprise Miner** screen. The status bar (bottom right) says **No project open**.
+3. Click [**New Project…**]{.red} (box 1).
+
+::: note
+You can also use **File › New › Project**.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p1_welcome.png)
+:::
+::::
+
+## 1.2 Name the project and choose its folder
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Project Name:** type a short name, e.g. `math460` (box 1).
+2. **SAS Server Directory:** click [**Browse**]{.red} and choose a folder you can find again, e.g. `Desktop\math460\fall26` (box 2).
+3. Click [**Next >**]{.red} (box 3).
+
+::: warn
+Create the folder in File Explorer **first**. All SAS data sets and files of the project are written there.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p1_step1.png)
+:::
+::::
+
+## 1.3 Confirm and click Finish
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Step 2 of 2 shows the **Name** and **Server Directory** you chose.
+2. If something is wrong, click **< Back** and fix it.
+3. Click [**Finish**]{.red} (box 1).
+
+::: key
+After **Finish**, the project opens: the title bar reads **Enterprise Miner - math460**, and the Project Panel (top left) shows **Data Sources**, **Diagrams** and **Model Packages**.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p1_step2.png)
+:::
+::::
+
+## 1.4 Before you move on
+
+::: check
+- **The project is open:** the title bar shows **Enterprise Miner -** your project name.
+- **The folder exists:** in File Explorer, the folder you chose now has a subfolder with the project name.
+- **Next time:** use **Open Project…** or **Recent Projects…** on the welcome screen. Do **not** create a new project.
+- **Keep it in place:** moving or renaming the project folder breaks the project. To back it up, copy the whole folder.
+:::
+
+# Part 2: Create a diagram
+
+## 2.1 Open File › New › Diagram
+
+:::: {.columns}
+::: {.column width="34%"}
+With your project open:
+
+1. Click the [**File**]{.red} menu (box 1).
+2. Point to [**New**]{.red} (box 2).
+3. Click [**Diagram…**]{.red} (box 3).
+
+::: note
+Shortcut: **Ctrl+Shift+D**.
+:::
+
+::: key
+A **diagram** is the workspace where you build the process flow: data source → partition → models → model comparison.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p2_file_new.png)
+:::
+::::
+
+## 2.2 Name the diagram
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Diagram Name:** type a name that describes your project, e.g. `titanic_prediction` (box 1).
+2. Click [**OK**]{.red} (box 2).
+
+::: key
+The new diagram appears under **Diagrams** in the Project Panel (top left) and opens as an empty workspace on the right.
+:::
+
+::: note
+Use the name of **your** dataset or problem, not `titanic_prediction`.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p2_name.png)
+:::
+::::
+
+# Part 3: Create a data source
+
+## 3.1 Save your dataset as a SAS data set
+
+To use your dataset in Enterprise Miner, first save it as a **SAS data set** in a **SAS library**. You do this with two nodes in the diagram:
+
+::: check
+**File Import** (reads your file)  →  **Save Data** (writes it to a SAS library)
+:::
+
+Steps:
+
+1. Add a **File Import** node.
+2. Select your dataset file in it.
+3. Add a **Save Data** node and connect it to **File Import**.
+4. Choose a SAS library in **Save Data**.
+5. **Run** the **Save Data** node.
+
+## 3.1.1 Add a File Import node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Right-click** an empty spot in the diagram workspace.
+2. Point to [**Add Node**]{.red} (box 1), then [**Sample**]{.red} (box 2).
+3. Click [**File Import**]{.red} (box 3).
+
+A **File Import** node appears in the diagram.
+
+::: note
+You can also drag the **File Import** icon from the **Sample** tab above the diagram.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p3_add_import.png)
+:::
+::::
+
+## 3.1.2 Open the Import File property
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the [**File Import**]{.red} node to select it (box 1). Its properties show in the **Properties panel** on the left.
+2. In the **Train** group, find [**Import File**]{.red} and click the **…** button at the end of the row (box 2).
+
+::: key
+The bottom-left panel describes the selected property: *"Specify the name of your input file."*
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p3_import_prop.png)
+:::
+::::
+
+## 3.1.3 Select your dataset
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Keep [**My Computer**]{.red} selected (box 1).
+2. Click [**Browse…**]{.red} and choose your data file, e.g. a `.csv` file (box 2).
+3. Click [**OK**]{.red} (box 3).
+
+::: note
+**Preview** shows the first rows, so you can check the file was read correctly.
+:::
+
+::: warn
+The first row of your file should hold the **column names** (the **Name Row** property is **Yes**).
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p3_import_dialog.png)
+:::
+::::
+
+## 3.1.4 Add a Save Data node and connect it
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Right-click** an empty spot in the diagram → **Add Node** › **Utility** › **Save Data**.
+2. **Connect** the nodes: drag from the right edge of [**File Import**]{.red} (box 1) to [**Save Data**]{.red} (box 2).
+
+An arrow **File Import → Save Data** shows they are connected.
+
+::: note
+When you click **Save Data**, the Properties panel shows its properties (Node ID **EMSave**).
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p3_connect.png)
+:::
+::::
+
+## 3.1.5 Choose a SAS library
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the **Save Data** node. In the Properties panel, find [**SAS Library Name**]{.red} and click its **…** button (box 1).
+2. In **Select a SAS Library**, click [**Sasuser**]{.red} (box 2).
+3. Click [**OK**]{.red} (box 3).
+
+**SAS Library Name** now shows **SASUSER**.
+
+::: key
+**Sasuser** is a permanent library: the saved data set stays there after you close Enterprise Miner.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p3_library.png)
+:::
+::::
+
+## 3.1.6 Run the Save Data node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Right-click** the [**Save Data**]{.red} node (box 1).
+2. Click [**Run**]{.red} (box 2).
+3. If asked to confirm, click **Yes**. Wait until the run finishes.
+
+::: key
+Running **Save Data** also runs **File Import** before it. Your dataset is now a SAS data set in the **SASUSER** library.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p3_run.png)
+:::
+::::
+
+## 3.2 Create a data source
+
+The SAS data set from 3.1 is now in the **SASUSER** library. Next, register it as a **data source** in your project with the **Data Source Wizard** (8 steps).
+
+::: check
+In the wizard you mostly click **Next >**. The slides show the steps where you choose or check something.
+:::
+
+## 3.2.1 Open File › New › Data Source
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the [**File**]{.red} menu (box 1).
+2. Point to [**New**]{.red} (box 2).
+3. Click [**Data Source…**]{.red} (box 3).
+
+::: note
+Shortcut: **Ctrl+Shift+S**.
+:::
+
+::: key
+The green check marks on **File Import** and **Save Data** show that the run in 3.1.6 finished.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p32_new_ds.png)
+:::
+::::
+
+## 3.2.2 Select the SAS table
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Step 1 of 8:** click **Next >**.
+2. **Step 2 of 8:** click **Browse…**. The **Select a SAS Table** window opens.
+3. Click the [**Sasuser**]{.red} library (box 1).
+4. Click the table [**Em_save_train**]{.red} (box 2).
+5. Click [**OK**]{.red} (box 3).
+
+::: key
+**Save Data** wrote your dataset as the table **EM_SAVE_TRAIN**.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p32_select_table.png)
+:::
+::::
+
+## 3.2.3 Step 2 of 8: Select a SAS Table
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Check that **Table** shows [**SASUSER.EM_SAVE_TRAIN**]{.red} (box 1).
+2. Click [**Next >**]{.red} (box 2).
+:::
+
+::: {.column width="66%"}
+![](sas_images/p32_step2.png)
+:::
+::::
+
+## 3.2.4 Step 3 of 8: Table Information
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Check [**Number of Variables**]{.red} and [**Number of Observations**]{.red} (box 1). They should match your dataset.
+2. Click [**Next >**]{.red} (box 2).
+
+::: note
+Titanic example: 12 variables, 891 observations.
+:::
+
+::: warn
+The final project needs **at least 7 variables** and **at least 500 rows**.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p32_step3.png)
+:::
+::::
+
+## 3.2.5 Step 4 of 8: Metadata Advisor Options
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Keep [**Basic**]{.red} selected (box 1).
+2. Click [**Next >**]{.red} (box 2).
+
+::: key
+**Basic** sets the starting measurement level and role of each variable from its attributes (for example, numeric or character).
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p32_step4.png)
+:::
+::::
+
+## 3.2.6 Step 6 of 8: Create Sample
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Step 5 of 8: click **Next >**.
+2. **Step 6 of 8:** keep [**No**]{.red} for *"Do you wish to create a sample data set?"* (box 1).
+3. Click [**Next >**]{.red} (box 2).
+
+::: key
+**No** means the data source uses **all** rows of your dataset.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p32_step6.png)
+:::
+::::
+
+## 3.2.7 Finish the wizard
+
+- **Step 7 of 8:** click **Next >**.
+- **Step 8 of 8:** click **Finish**.
+
+::: check
+The new data source appears under **Data Sources** in the Project Panel (top left).
+:::
+
+# Part 4: Add the data source, Data Partition and Impute
+
+## 4.0 The flow you will build
+
+::: check
+**Data source**  →  **Data Partition**  →  **Impute**  →  *models (next parts)*
+:::
+
+- **Data source:** your dataset, from 3.2.
+- **Data Partition:** splits the rows into **training** and **validation** sets.
+- **Impute:** fills in missing values, so that every model can use all rows.
+
+## 4.1 Drag the data source into the diagram
+
+:::: {.columns}
+::: {.column width="34%"}
+1. In the Project Panel, expand **Data Sources**.
+2. **Drag** [**EM_SAVE_TRAIN**]{.red} (box 1) onto an empty spot in the diagram workspace.
+
+A data source node named **EM_SAVE_TRAIN** appears in the diagram.
+
+::: note
+When you click the data source, the Properties panel shows its library (**SASUSER**), number of rows (**No. Obs**) and columns (**No. Cols**).
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p4_ds_tree.png)
+:::
+::::
+
+## 4.2 Rename the data source node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Right-click** the [**EM_SAVE_TRAIN**]{.red} node (box 1).
+2. Click [**Rename**]{.red} (box 2).
+3. Type a short name for your data, e.g. `titanic_data`, and click **OK**.
+
+::: key
+A clear node name makes your diagram easier to read in the screenshots for your paper.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p4_rename.png)
+:::
+::::
+
+## 4.3 Open Edit Variables
+
+:::: {.columns}
+::: {.column width="34%"}
+Tell Enterprise Miner which variable to **predict** (the target) and which to **use** (the inputs).
+
+1. **Right-click** the [**titanic_data**]{.red} node (box 1).
+2. Click [**Edit Variables…**]{.red} (box 2).
+
+The **Variables** window opens, with one row per variable.
+:::
+
+::: {.column width="66%"}
+![](sas_images/p4_edit_vars.png)
+:::
+::::
+
+## 4.3.1 Set the Role and Level of each variable
+
+![](sas_images/p4_vars_table.png)
+
+- To change a value, click the cell in the [**Role**]{.red} column (box 1) or the [**Level**]{.red} column (box 2) and pick from the list.
+- **Target:** the variable to predict. Role **Target**, Level **Binary**, e.g. [**Survived**]{.red} (box 3).
+
+## 4.3.2 Which Role and Level to choose
+
+| Role | Level | Use it for | Titanic example |
+|---|---|---|---|
+| **Target** | **Binary** | the variable to predict (exactly one) | Survived |
+| **Input** | **Interval** | numeric predictors | Age, Fare, SibSp, Parch |
+| **Input** | **Nominal** | categorical predictors, even if coded as numbers | Sex, Embarked, Pclass |
+| **ID** | | row identifiers, not used to predict | PassengerId |
+| **Rejected** | | variables you do not use (free text, IDs, too many missing values) | Name, Ticket, Cabin |
+
+::: warn
+Check the **Level** of every input: a category coded as numbers (e.g. Pclass = 1, 2, 3) should be **Nominal**, not Interval.
+:::
+
+## 4.3.3 Save the variable settings
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Check the **Role** and **Level** of all variables (box 1).
+2. Click [**OK**]{.red} (box 2).
+
+::: key
+Describe your choice of target and inputs (and why you rejected some variables) in your paper.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p4_vars.png)
+:::
+::::
+
+## 4.4 Add a Data Partition node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. The renamed node shows [**titanic_data**]{.red} (box 1).
+2. **Right-click** an empty spot → [**Add Node**]{.red} (box 2) › [**Sample**]{.red} (box 3) › [**Data Partition**]{.red} (box 4).
+3. **Connect** the nodes: drag from the right edge of **titanic_data** to **Data Partition**.
+
+::: note
+Next slide: set the Training / Validation percentages.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p4_add_partition.png)
+:::
+::::
+
+## 4.4.1 Set the Training and Validation percentages
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the [**Data Partition**]{.red} node (box 1). Its properties show on the left.
+2. Under [**Data Set Allocations**]{.red} (box 2), click each value and type your percentages:
+    - **Training:** e.g. `70`
+    - **Validation:** e.g. `30`
+    - **Test:** `0`
+
+::: warn
+The three numbers must add up to **100**. Use the **same Train/Validation ratio** in SAS and Python, and report it in your paper.
+:::
+
+::: note
+**Random Seed** (default 12345) fixes the random split, so you get the same partition every time you run.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p4_partition_pct.png)
+:::
+::::
+
+## 4.5 Add an Impute node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Right-click** an empty spot in the diagram → **Add Node** › **Modify** › **Impute**.
+2. **Connect** the nodes: drag from the right edge of **Data Partition** to **Impute**.
+
+Your diagram now has (red box):
+
+::: check
+**titanic_data**  →  **Data Partition**  →  **Impute**
+:::
+
+::: key
+The models in the next parts are connected **after Impute**, so they all use the same partitioned data with missing values filled in.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p4_flow.png)
+:::
+::::
+
+# Part 5: Decision tree
+
+## 5.1 Add a Decision Tree node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Right-click** an empty spot in the diagram → [**Add Node**]{.red} (box 1).
+2. Point to [**Model**]{.red} (box 2).
+3. Click [**Decision Tree**]{.red} (box 3).
+4. **Connect** the nodes: drag from the right edge of **Impute** to **Decision Tree**.
+
+::: note
+The **Model** menu has the other models of the project too: **Gradient Boosting**, **Regression**, **Neural Network**, **MBR** (nearest neighbors), …
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p5_add_tree.png)
+:::
+::::
+
+## 5.2 Choose how the tree is pruned
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the [**Decision Tree**]{.red} node (box 1).
+2. In the Properties panel, scroll down to **Subtree** and click the value of [**Method**]{.red} (box 2).
+3. Choose [**N**]{.red} from the list (box 3).
+
+::: key
+**Subtree Method** options (from the help panel):
+
+- **Assessment:** the smallest subtree with the best assessment value.
+- **Largest:** the full tree.
+- **N:** the largest subtree with at most **n** leaves.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p5_method.png)
+:::
+::::
+
+## 5.3 Set the number of leaves
+
+:::: {.columns}
+::: {.column width="34%"}
+1. With **Method** = **N**, set **Number of Leaves** to the number you want, e.g. `7` (box 1).
+2. **Right-click** the **Decision Tree** node → **Run**, as in 3.1.6. Then right-click → **Results…** to see the tree and its accuracy.
+
+::: warn
+**Tune the tree:** try several numbers of leaves (e.g. 3, 5, 7, 10, 15), run each time, and record the **validation** accuracy. Report these in your table of the effect of tuning.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p5_leaves.png)
+:::
+::::
+
+# Part 6: Random forest
+
+## 6.1 Add an HP Forest node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Right-click** an empty spot in the diagram → [**Add Node**]{.red} (box 1).
+2. Point to [**HPDM**]{.red} (box 2).
+3. Click [**HP Forest**]{.red} (box 3).
+4. **Connect** the nodes: drag from the right edge of **Impute** to **HP Forest**.
+
+::: warn
+The random forest is **HP Forest** in the **HPDM** menu, not in the **Model** menu.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p6_add_forest.png)
+:::
+::::
+
+## 6.2 Set the number of trees and variables per split
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the [**HP Forest**]{.red} node (box 1).
+2. Under **Tree Options**, click the value of [**Maximum Number of Trees**]{.red} and type the number of trees, e.g. `100` (box 2).
+3. Under **Splitting Rule Options**, click the value of [**Number of Variables to Consider in Split Search**]{.red} and type a number, e.g. `3` (box 3).
+
+::: note
+Box 3 is the number of variables tried at each split. Leaving it blank (**.**) uses the default.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p6_forest_props.png)
+:::
+::::
+
+## 6.3 Run and tune the random forest
+
+1. **Right-click** the **HP Forest** node → **Run**. Then right-click → **Results…** to see the accuracy.
+2. Change one hyperparameter at a time, run again, and record the **validation** accuracy:
+    - **Maximum Number of Trees:** e.g. 50, 100, 200, 500
+    - **Number of Variables to Consider in Split Search:** e.g. 2, 3, 4, … up to the number of inputs
+
+::: warn
+Report the results in your table of the effect of tuning, and use the **same values** when you tune the random forest in Python (`n_estimators`, `max_features`).
+:::
+
+::: note
+The diagram now has two models after **Impute**: **Decision Tree** and **HP Forest**.
+:::
+
+# Part 7: Gradient boosting
+
+## 7.1 Add a Gradient Boosting node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Right-click** an empty spot in the diagram → [**Add Node**]{.red} (box 1).
+2. Point to [**Model**]{.red} (box 2).
+3. Click [**Gradient Boosting**]{.red} (box 3).
+4. **Connect** the nodes: drag from the right edge of **Impute** to **Gradient Boosting**.
+:::
+
+::: {.column width="66%"}
+![](sas_images/p7_add_gb.png)
+:::
+::::
+
+## 7.2 Set the number of rounds and the learning rate
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the [**Gradient Boosting**]{.red} node (box 1).
+2. Under **Series Options**, click the value of [**N Iterations**]{.red} and type the **number of rounds**, e.g. `50` (box 2).
+3. Click the value of [**Shrinkage**]{.red} and type the **learning rate**, e.g. `0.1` (box 3).
+
+::: key
+| SAS property | Hyperparameter | Python |
+|---|---|---|
+| **N Iterations** | number of rounds | `n_estimators` |
+| **Shrinkage** | learning rate | `learning_rate` |
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p7_gb_props.png)
+:::
+::::
+
+## 7.3 Run and tune gradient boosting
+
+1. **Right-click** the **Gradient Boosting** node → **Run**. Then right-click → **Results…** to see the accuracy.
+2. Change one hyperparameter at a time, run again, and record the **validation** accuracy:
+    - **N Iterations** (number of rounds): e.g. 50, 100, 200, 500
+    - **Shrinkage** (learning rate): e.g. 0.01, 0.05, 0.1, 0.3
+
+::: warn
+A smaller learning rate usually needs **more** rounds. Try combinations, and report them in your table of the effect of tuning.
+:::
+
+::: note
+The diagram now has three models after **Impute**: **Decision Tree**, **HP Forest** and **Gradient Boosting**.
+:::
+
+# Part 8: Regression
+
+## 8.1 Add a Regression node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Right-click** an empty spot in the diagram → [**Add Node**]{.red} (box 1).
+2. Point to [**Model**]{.red} (box 2).
+3. Click [**Regression**]{.red} (box 3).
+4. **Connect** the nodes: drag from the right edge of **Impute** to **Regression**.
+
+::: key
+With a **binary** target (e.g. Survived), the Regression node fits a **logistic regression**.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p8_add_reg.png)
+:::
+::::
+
+## 8.2 Run the regression
+
+1. **Right-click** the **Regression** node → **Run**. Then right-click → **Results…** to see the accuracy and the coefficients.
+
+::: note
+The diagram now has four models after **Impute**: **Decision Tree**, **HP Forest**, **Gradient Boosting** and **Regression**.
+:::
+
+# Part 9: LASSO
+
+## 9.1 Add a LARS node
+
+:::: {.columns}
+::: {.column width="34%"}
+In Enterprise Miner, LASSO is fit with the **LARS** node.
+
+1. **Right-click** an empty spot in the diagram → [**Add Node**]{.red} (box 1).
+2. Point to [**Model**]{.red} (box 2).
+3. Click [**LARS**]{.red} (box 3).
+4. **Connect** the nodes: drag from the right edge of **Impute** to **LARS**.
+:::
+
+::: {.column width="66%"}
+![](sas_images/p9_add_lars.png)
+:::
+::::
+
+## 9.2 Choose LASSO as the variable selection method
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the [**LARS**]{.red} node (box 1).
+2. Under **Modeling Techniques**, click the value of [**Variable Selection Method**]{.red} (box 2). The default is **LAR**.
+3. Choose [**LASSO**]{.red} from the list (box 3).
+
+::: key
+From the help panel: with **LASSO**, the method adds and deletes parameters while the **sum of the absolute regression coefficients is constrained**.
+:::
+
+::: warn
+Make sure **Impute → LARS** is connected before you run.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p9_lasso.png)
+:::
+::::
+
+## 9.3 Run LASSO and check the selected variables
+
+1. **Right-click** the **LARS** node → **Run**. Then right-click → **Results…**
+2. In the results, check which variables LASSO **keeps** and which it **removes** (coefficients shrunk to 0).
+
+::: warn
+Report the variables that LASSO keeps and removes, and compare them with the variable importance of the random forest and gradient boosting.
+:::
+
+::: note
+The diagram now has five models after **Impute**: **Decision Tree**, **HP Forest**, **Gradient Boosting**, **Regression** and **LARS** (LASSO).
+:::
+
+# Part 10: K-nearest neighbors
+
+## 10.1 Add an MBR node
+
+:::: {.columns}
+::: {.column width="34%"}
+In Enterprise Miner, K-nearest neighbors is the **MBR** node (*Memory-Based Reasoning*).
+
+1. **Right-click** an empty spot in the diagram → [**Add Node**]{.red} (box 1).
+2. Point to [**Model**]{.red} (box 2).
+3. Click [**MBR**]{.red} (box 3).
+4. **Connect** the nodes: drag from the right edge of **Impute** to **MBR**.
+:::
+
+::: {.column width="66%"}
+![](sas_images/p10_add_mbr.png)
+:::
+::::
+
+## 10.2 Set the number of nearest neighbors
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the [**MBR**]{.red} node (box 1).
+2. Under **Train**, click the value of [**Number of Neighbors**]{.red} and type **k**, e.g. `16` (box 2).
+
+::: key
+From the help panel: **Number of Neighbors** is *"the number of nearest neighbors to retrieve."* It is `n_neighbors` in Python.
+:::
+
+::: warn
+Make sure **Impute → MBR** is connected before you run.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p10_mbr_props.png)
+:::
+::::
+
+## 10.3 Run and tune KNN
+
+1. **Right-click** the **MBR** node → **Run**. Then right-click → **Results…** to see the accuracy.
+2. Change **Number of Neighbors**, run again, and record the **validation** accuracy, e.g. k = 1, 3, 5, 9, 16, 25.
+
+::: warn
+Small k can overfit; large k can underfit. Report the accuracy for each k in your table of the effect of tuning.
+:::
+
+::: note
+The diagram now has six models after **Impute**: **Decision Tree**, **HP Forest**, **Gradient Boosting**, **Regression**, **LARS** (LASSO) and **MBR** (KNN).
+:::
+
+# Part 11: Neural network
+
+## 11.1 Add an HP Neural node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. **Right-click** on an empty spot of the diagram and choose [**Add Node**]{.red} (box 1).
+2. Hover over [**HPDM**]{.red} (box 2).
+3. Click [**HP Neural**]{.red} (box 3).
+4. Connect **Impute → HP Neural** by dragging from the right edge of **Impute** to **HP Neural**.
+
+::: note
+The neural network is in the **HPDM** (high-performance data mining) menu, like **HP Forest**.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p11_add_nn.png)
+:::
+::::
+
+## 11.2 Choose the User-Defined architecture
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the [**HP Neural**]{.red} node (box 1).
+2. Under **Network Options**, click the value of [**Architecture**]{.red}. The default is **One Layer** (box 2).
+3. From the dropdown, choose [**User-Defined**]{.red} (box 3).
+
+::: key
+From the help panel: *"User-Defined allows more than two hidden layers to be used."* It also lets you set the activation function and the number of neurons for **each** layer.
+:::
+
+::: note
+The other options are **Logistic**, **One Layer**, **One Layer with Direct**, **Two Layers** and **Two Layers with Direct**. *Direct* adds connections straight from the inputs to the target.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p11_arch.png)
+:::
+::::
+
+## 11.3 Set the layers, neurons and activation function
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Set [**Number of Hidden Layers**]{.red}, e.g. `4` (box 1).
+2. Click the [**...**]{.red} button next to **Hidden Layer Options** (box 2). A table opens with one row per layer.
+3. In each row, click [**Activation Function**]{.red} to choose it, e.g. **Tanh** (box 3).
+4. In each row, type the [**Number of Neurons**]{.red}, e.g. `3` (box 4).
+5. Click [**OK**]{.red} (box 5).
+
+::: key
+These are `hidden_layer_sizes` and `activation` in Python. For example, 4 layers of 3 neurons is `hidden_layer_sizes=(3,3,3,3)`.
+:::
+
+::: warn
+With **User-Defined**, the neurons come from the **Hidden Layer Options** table, not from **Number of Hidden Neurons**.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p11_layers.png)
+:::
+::::
+
+## 11.4 Run and tune the neural network
+
+1. **Right-click** the **HP Neural** node → **Run**. Then right-click → **Results…** to see the accuracy.
+2. Change the number of layers, the neurons per layer or the activation function. Run again and record the **validation** accuracy each time.
+
+::: warn
+A bigger network is not always better: it can overfit. Compare the **validation** accuracy, not the training accuracy.
+:::
+
+::: note
+The diagram now has seven models after **Impute**: **Decision Tree**, **HP Forest**, **Gradient Boosting**, **Regression**, **LARS** (LASSO), **MBR** (KNN) and **HP Neural**.
+:::
+
+# Part 12: Variable selection
+
+## 12.0 The idea
+
+The project asks for **five** variable selection methods:
+
+1. **Principal Component Analysis** (PCA)
+2. **Decision Tree**
+3. **LASSO**
+4. **Stepwise / Forward / Backward Regression**
+5. **Metadata node** (a committee of the methods above)
+
+::: key
+A variable selection node goes **between Impute and a model**: **Impute → VS node → model**. The model then uses only the variables the VS node keeps.
+
+Use **one** method for each model, but your models together must use **all five** methods.
+:::
+
+::: note
+The screens in this part come from the class video, which uses a different project (**fa23**) and diagram. The names in your diagram will be different, but the clicks are the same. In the video, the nodes come after **Data Partition**; in your diagram, connect them after **Impute**.
+:::
+
+## 12.1 Where to find the nodes
+
+:::: {.columns}
+::: {.column width="34%"}
+**Right-click** the diagram → [**Add Node**]{.red} (box 1) → [**Model**]{.red} (box 2). From there:
+
+- [**Decision Tree**]{.red} (box 3): tree selection
+- [**LARS**]{.red} (box 4): LASSO
+- [**Neural Network**]{.red} (box 5): a model to use after the selection
+- [**Regression**]{.red} (box 6): stepwise, forward or backward selection
+
+::: note
+**Principal Components** is under **Add Node → Modify**. **Metadata** is under **Add Node → Utility** (slide 12.8).
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_add_model.png)
+:::
+::::
+
+## 12.2 Rename each VS node
+
+:::: {.columns}
+::: {.column width="34%"}
+With many nodes, give each variable selection node a clear name.
+
+1. **Right-click** the node (box 1).
+2. Click [**Rename**]{.red} (box 2).
+3. Type a name, e.g. `VS - PCA`, `VS - Tree`, `VS - LASSO`, `VS - Stepwise`, and click **OK**.
+
+::: key
+"VS" stands for *variable selection*. The names also make your diagram screenshot easy to read in the paper.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_rename.png)
+:::
+::::
+
+## 12.3 PCA: choose how much information to keep
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the **Principal Components** node, renamed **VS - PCA** (box 1).
+2. Under **Eigenvalue Cutoff**, set [**Cumulative**]{.red} (box 2). The default is `0.99`; the video uses `0.90`.
+
+::: key
+From the help panel: *"Principal components with a cumulative proportional total variance greater than the specified cutoff value are not passed to successor nodes."*
+
+`0.90` means: keep the components that explain **90%** of the variance (information) of the data, not 100%. This gives fewer variables.
+:::
+
+::: warn
+In the paper, report the cutoff you used and explain what it means.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_pca_props.png)
+:::
+::::
+
+## 12.4 Add a model after the VS node
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Add a model, e.g. a [**Decision Tree**]{.red} (box 1).
+2. Connect **VS - PCA → Decision Tree**.
+
+The model now uses only the principal components.
+
+::: key
+You choose the model after each VS node. **Compare** its accuracy with the same model **without** variable selection (Parts 5–11).
+:::
+
+::: note
+Variable selection may raise the accuracy, lower it, or leave it the same. You are asked to **show effort**, not to always improve the model. Report what happened.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_pca_model.png)
+:::
+::::
+
+## 12.5 Decision tree as variable selection
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Add a **Decision Tree** node, rename it **VS - Tree** and connect it to the data (box 1).
+2. Choose the splitting criterion in [**Nominal Target Criterion**]{.red} (box 2), e.g. **ProbChisq**, **Entropy** or **Gini**.
+3. Add a model after it, e.g. [**Regression**]{.red} (box 3).
+
+::: key
+A tree splits on only a **few** variables. Those variables are **kept** and passed to the next model.
+:::
+
+::: warn
+In the paper, describe the tree you used for selection, e.g. its splitting criterion and its number of leaves or depth.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_tree_props.png)
+:::
+::::
+
+## 12.6 LASSO as variable selection
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Add a **LARS** node, rename it **VS - LASSO** and connect it to the data (box 1).
+2. Set [**Variable Selection Method**]{.red} to **LASSO** (box 2), as on slide 9.2. The default is **LAR**.
+3. Add a model after it, e.g. a **Decision Tree**.
+
+::: key
+LASSO shrinks some coefficients to exactly **0**. Those variables are removed; the rest are passed to the next model.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_lasso_props.png)
+:::
+::::
+
+## 12.7 Stepwise / forward / backward regression
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Add a **Regression** node, rename it **VS - Stepwise** and connect it to the data (box 1).
+2. Click the value of [**Selection Model**]{.red} (box 2). The default is **None**, which uses all inputs.
+3. Choose [**Stepwise**]{.red}, **Forward** or **Backward** (box 3).
+4. Add a model after it.
+
+::: key
+From the help panel:
+
+- **Backward** starts with all the variables and removes them one at a time.
+- **Forward** starts with none and adds them one at a time.
+- **Stepwise** adds like Forward, but may also remove variables already in the model.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_stepwise.png)
+:::
+::::
+
+## 12.8 Metadata: add the node
+
+:::: {.columns}
+::: {.column width="34%"}
+The **Metadata** node lets several VS methods **vote**, like a committee, on which variables to reject.
+
+1. **Right-click** the diagram → [**Add Node**]{.red} (box 1).
+2. Hover over [**Utility**]{.red} (box 2).
+3. Click [**Metadata**]{.red} (box 3).
+
+::: note
+The idea is like an **ensemble**: an ensemble combines several models into one prediction, and the Metadata node combines several VS methods into one decision.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_meta_add.png)
+:::
+::::
+
+## 12.9 Metadata: connect the committee
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Make **copies** of some VS nodes, e.g. **VS - Tree**, **VS - LASSO** and **VS - Stepwise** (box 1). Right-click a node → **Copy**, then right-click the diagram → **Paste**.
+2. Connect the data to each copy, and each copy to [**Metadata**]{.red} (box 2).
+
+::: key
+Each VS node makes its own decision about each variable. The Metadata node combines those decisions.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_meta_connect.png)
+:::
+::::
+
+## 12.10 Metadata: choose the Combine Rule
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Click the **Metadata** node and set [**Combine Rule**]{.red} (box 1).
+2. Read the help panel (box 2).
+
+| Combine Rule | A variable is **rejected** if... |
+|---|---|
+| **Any** | at least **one** VS node rejects it |
+| **Majority** | **most** VS nodes reject it |
+| **All** | **every** VS node rejects it |
+
+::: key
+The rule is about **rejecting**, so the logic runs in reverse: **Any** is the strictest and keeps the **fewest** variables; **All** is the most generous and keeps the **most**.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_meta_rule.png)
+:::
+::::
+
+## 12.11 Metadata: add a model and run
+
+:::: {.columns}
+::: {.column width="34%"}
+1. Add a model after **Metadata**, e.g. a [**Neural Network**]{.red} (box 1), and connect **Metadata → model**.
+2. **Right-click** the model → [**Run**]{.red} (box 2), then **Results…**.
+
+::: warn
+With **Any**, the committee may reject **every** variable. Then the model after Metadata has no inputs and the run fails with an error. If that happens, try **Majority** or **All**.
+:::
+:::
+
+::: {.column width="66%"}
+![](sas_images/p12_meta_nn.png)
+:::
+::::
+
+## 12.12 What to report on variable selection
+
+For each variable selection method, report in the paper:
+
+1. **The settings**: e.g. the PCA cutoff (0.90), the tree's splitting criterion, LASSO vs. LAR, Stepwise/Forward/Backward, and the Metadata **Combine Rule** and which VS nodes were in the committee.
+2. **The variables kept**: screenshot of the node's **Results** or the variables passed on.
+3. **The effect on the model**: accuracy **with** vs. **without** variable selection.
+
+::: check
+Your models together use all five methods: **PCA**, **Decision Tree**, **LASSO**, **Stepwise/Forward/Backward**, **Metadata**.
+:::

@@ -94,7 +94,12 @@ Explain and give formulas if possible of these metrics for classification model 
     -   Stepwise/Forward/Backward Regression
     -   Metadata node.
 
-This video shows how to implement these variable selection techniques in SAS Enterprise Miner: [Video]()
+::: callout-tip
+## How to do the SAS part
+
+-   **Step-by-step slides:** [SAS Enterprise Miner slides](https://bryantstats.github.io/math460/final/sas_em_slides_fa26.html). They cover creating the project, diagram and data source; the data partition and imputation; every model and its tuning parameters; and all five variable selection methods (Part 12).
+-   **Video:** [How to do the variable selection methods in SAS Enterprise Miner](https://bryant.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=009b2ef6-5a7e-41d0-892d-b0c901424257)
+:::
 
 -   **Include screenshots of your work in SAS Enterprise Miner**, including:
     -   the SAS Enterprise Miner **diagram**
@@ -250,6 +255,19 @@ Present the project in the final exam day. Every member of the group should pres
 -   Compare SAS and Python: are the results similar?
 
 -   Discuss the findings and limitation of the project. What you would do if you have more time for this project? Discuss any future research direction coming out of this project.
+
+::: callout-important
+## Questions during the presentation
+
+Be ready to answer my questions during the presentation. I may ask you to:
+
+-   **Show and explain your SAS implementation**: where in SAS Enterprise Miner you set something, and why.
+-   **Explain the tuning parameters of every model**: what each one does and how it affects the model.
+-   **Explain how each model works.**
+-   **Explain some of the variables in your data.**
+
+You must understand **everything** you wrote in the paper and the presentation. You may use AI to assist with the writing and the Python code, but you must be able to explain all of it in your own words.
+:::
 
 ------------------------------------------------------------------------
 
